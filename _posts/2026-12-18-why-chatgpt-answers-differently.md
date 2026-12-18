@@ -1,6 +1,6 @@
 ---
 title: "ChatGPT는 왜 똑같이 물어봐도 매번 다르게 대답할까?"
-date: 2026-12-19 09:00:00 +0900
+date: 2026-12-18 20:00:00 +0900
 categories: [AI, 궁금증]
 tags: [chatgpt, ai, llm]
 ---

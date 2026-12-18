@@ -1,7 +1,7 @@
 ---
 title: "RAG와 LLM Wiki, 둘 중 하나 말고 같이 쓰기"
 date: 2026-11-22 21:10:00 +0900
-categories: [개발 상식]
+categories: [개발 탐구]
 tags: [ai, rag, llm-wiki, 지식관리]
 ---
 

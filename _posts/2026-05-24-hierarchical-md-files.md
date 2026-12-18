@@ -1,7 +1,7 @@
 ---
 title: "md 파일을 계층으로 쌓으면 AI가 덜 헤매는 이유"
 date: 2026-05-24 21:10:00 +0900
-categories: [개발 상식]
+categories: [개발 탐구]
 tags: [ai, claude-code, markdown, context-engineering]
 ---
 
@@ -77,4 +77,4 @@ Claude Code는 지금 작업하는 폴더에서 **위로 올라가며** `CLAUDE.
 
 > md 파일을 **넓은 규칙부터 좁은 규칙까지 계층으로** 두면, AI는 필요한 것만 읽고 나는 한 곳만 고치면 돼요.
 
-다음 개발 상식 글에서는 이 방식을 **지식 관리**로 넓힌 LLM Wiki와 Obsidian 이야기를 해볼게요.
+다음 개발 탐구 글에서는 이 방식을 **지식 관리**로 넓힌 LLM Wiki와 Obsidian 이야기를 해볼게요.

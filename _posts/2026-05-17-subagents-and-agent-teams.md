@@ -1,7 +1,7 @@
 ---
 title: "서브에이전트와 에이전트 팀: AI 한 명 말고 AI 팀으로 일하기"
 date: 2026-05-17 21:00:00 +0900
-categories: [개발 상식]
+categories: [개발 탐구]
 tags: [ai, claude-code, subagent, agent-team]
 ---
 

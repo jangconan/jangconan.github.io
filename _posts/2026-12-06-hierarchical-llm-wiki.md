@@ -1,7 +1,7 @@
 ---
 title: "LLM Wiki를 계층적으로 쌓는 법: 커져도 안 무거운 지식베이스"
 date: 2026-12-06 21:00:00 +0900
-categories: [개발 상식]
+categories: [개발 탐구]
 tags: [ai, llm-wiki, obsidian, 지식관리, markdown]
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "하네스 엔지니어링: 모델보다 '모델을 감싸는 틀'이 중요한 이유"
 date: 2026-08-23 21:10:00 +0900
-categories: [개발 상식]
+categories: [개발 탐구]
 tags: [ai, claude-code, harness, hooks, agent]
 ---
 

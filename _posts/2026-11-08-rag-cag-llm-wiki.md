@@ -1,7 +1,7 @@
 ---
 title: "RAG, CAG, KAG, LLM Wiki: AI에게 지식을 주는 방법 한 번에 비교"
 date: 2026-11-08 21:00:00 +0900
-categories: [개발 상식]
+categories: [개발 탐구]
 tags: [ai, rag, cag, llm-wiki, 검색]
 ---
 

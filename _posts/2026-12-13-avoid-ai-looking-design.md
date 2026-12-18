@@ -1,7 +1,7 @@
 ---
 title: "AI가 만든 화면이 'AI스러운' 이유와 피하는 법"
 date: 2026-12-13 21:00:00 +0900
-categories: [개발 상식]
+categories: [개발 탐구]
 tags: [ai, 디자인, design-md, claude-code, frontend]
 ---
 

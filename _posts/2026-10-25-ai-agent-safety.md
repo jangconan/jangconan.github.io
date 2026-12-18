@@ -1,7 +1,7 @@
 ---
 title: "AI 작업 환경에 안전장치 거는 법: 권한, 훅, 검증 에이전트"
 date: 2026-10-25 21:20:00 +0900
-categories: [개발 상식]
+categories: [개발 탐구]
 tags: [ai, claude-code, 보안, hooks, permissions]
 ---
 

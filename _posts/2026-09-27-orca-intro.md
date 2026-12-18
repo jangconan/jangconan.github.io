@@ -1,7 +1,7 @@
 ---
 title: "Orca 소개: 작업마다 worktree 하나, 에이전트 하나"
 date: 2026-09-27 21:30:00 +0900
-categories: [개발 상식]
+categories: [개발 탐구]
 tags: [orca, ai, claude-code, codex, git-worktree]
 ---
 

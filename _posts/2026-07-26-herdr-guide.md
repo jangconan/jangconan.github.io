@@ -1,7 +1,7 @@
 ---
 title: "herdr 사용법: 터미널 하나에서 AI 에이전트 여러 명 부리기"
 date: 2026-07-26 21:20:00 +0900
-categories: [개발 상식]
+categories: [개발 탐구]
 tags: [herdr, ai, claude-code, codex, terminal]
 ---
 

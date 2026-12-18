@@ -14,35 +14,28 @@
 
 /* append your custom style below */
 
-/* character emoji: <span class="emo professor"></span> */
+/* character emoji
+   size  : emo (inline, text height) / emo-side, emo-side-left (64px float)
+           emo-big, emo-big-left (110px float) / emo-center (120px block)
+   who   : peace professor doubt shadow sleepy inspector thief */
 .emo {
   display: inline-block;
   width: 1.7em;
   height: 1.7em;
-  margin-left: 0.3em;
-  vertical-align: -0.4em;
-  background: center / contain no-repeat;
+  margin: 0 0.15em;
+  vertical-align: -0.45em;
+  background: var(--emo-sm) center / contain no-repeat;
 }
 
-/* floated next to a paragraph: <span class="emo emo-side peace"></span> */
-.emo.emo-side {
-  float: right;
-  width: 64px;
-  height: 64px;
-  margin: 0 0 0.5rem 1rem;
-}
+.emo-side, .emo-side-left, .emo-big, .emo-big-left { width: 64px; height: 64px; float: right; margin: 0 0 0.5rem 1rem; vertical-align: 0; }
+.emo-side-left, .emo-big-left { float: left; margin: 0 1rem 0.5rem 0; }
+.emo-big, .emo-big-left, .emo-center { width: 110px; height: 110px; background-image: var(--emo-lg); }
+.emo-center { display: block; width: 120px; height: 120px; margin: 1rem auto; }
 
-.emo.emo-side-left {
-  float: left;
-  width: 64px;
-  height: 64px;
-  margin: 0 1rem 0.5rem 0;
+@each $n, $f in (peace: conan-peace, professor: happy-professor, doubt: smug-girl, shadow: sly-shadow,
+  sleepy: sleepy-detective, inspector: serious-inspector, thief: smug-thief) {
+  .emo.#{$n} {
+    --emo-sm: url('/assets/img/emoji/sm/#{$f}.png');
+    --emo-lg: url('/assets/img/emoji/#{$f}.png');
+  }
 }
-
-.emo.peace { background-image: url('/assets/img/emoji/conan-peace.png'); }
-.emo.professor { background-image: url('/assets/img/emoji/happy-professor.png'); }
-.emo.doubt { background-image: url('/assets/img/emoji/smug-girl.png'); }
-.emo.shadow { background-image: url('/assets/img/emoji/sly-shadow.png'); }
-.emo.sleepy { background-image: url('/assets/img/emoji/sleepy-detective.png'); }
-.emo.inspector { background-image: url('/assets/img/emoji/serious-inspector.png'); }
-.emo.thief { background-image: url('/assets/img/emoji/smug-thief.png'); }

@@ -1,6 +1,6 @@
 ---
 title: "LLM Wiki와 Obsidian: AI가 정리해주는 나만의 지식베이스"
-date: 2026-11-15 21:00:00 +0900
+date: 2026-06-28 21:00:00 +0900
 categories: [개발 상식]
 tags: [ai, obsidian, llm-wiki, 지식관리, markdown]
 ---

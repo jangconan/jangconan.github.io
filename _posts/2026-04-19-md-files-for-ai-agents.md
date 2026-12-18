@@ -1,6 +1,6 @@
 ---
 title: "AI 에이전트한테 주는 md 파일, 용도별로 나눠 쓰는 법"
-date: 2026-07-12 21:30:00 +0900
+date: 2026-04-19 21:30:00 +0900
 categories: [개발 상식]
 tags: [ai, claude-code, codex, markdown, context-engineering]
 ---

@@ -1,6 +1,6 @@
 ---
 title: "md 파일을 계층으로 쌓으면 AI가 덜 헤매는 이유"
-date: 2026-09-13 21:10:00 +0900
+date: 2026-05-24 21:10:00 +0900
 categories: [개발 상식]
 tags: [ai, claude-code, markdown, context-engineering]
 ---

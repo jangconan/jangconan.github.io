@@ -1,5 +1,6 @@
 ---
 title: "LLM Wiki를 계층적으로 쌓는 법: 커져도 안 무거운 지식베이스"
+description: "LLM Wiki를 계층적으로 쌓아서 문서가 수백 개로 늘어도 AI가 빠르게 찾게 하는 index 구조와 운영 방법을 정리했어요."
 date: 2026-12-06 21:00:00 +0900
 categories: [개발 탐구]
 tags: [ai, llm-wiki, obsidian, 지식관리, markdown]
@@ -103,3 +104,8 @@ LLM Wiki 아이디어의 **lint** 작업이 바로 이거예요. 이걸 안 하�
 
 이렇게 [md 파일](/posts/md-files-for-ai-agents/)에서 시작한 이야기가 **나만의 지식베이스**까지 왔네요.
 결국 핵심은 하나예요. AI한테 **필요한 것만, 찾기 쉽게** 주는 것. 😄
+
+## 함께 읽으면 좋은 글
+
+- [LLM Wiki와 Obsidian: AI가 정리해주는 나만의 지식베이스](/posts/llm-wiki-and-obsidian/)
+- [md 파일을 계층으로 쌓으면 AI가 덜 헤매는 이유](/posts/hierarchical-md-files/)

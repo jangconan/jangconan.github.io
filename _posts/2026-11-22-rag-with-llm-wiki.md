@@ -1,5 +1,6 @@
 ---
 title: "RAG와 LLM Wiki, 둘 중 하나 말고 같이 쓰기"
+description: "RAG와 LLM Wiki를 함께 쓰는 방법. Wiki는 지도, RAG는 창고로 나눠 쓰는 구조와 도입 순서를 정리했어요."
 date: 2026-11-22 21:10:00 +0900
 categories: [개발 탐구]
 tags: [ai, rag, llm-wiki, 지식관리]
@@ -81,3 +82,8 @@ RAG를 붙일 때가 된 신호는 이런 거예요.
 > **LLM Wiki는 지도, RAG는 창고.** 지도를 먼저 보고, 필요할 때만 창고에 가고, 찾은 건 다시 지도에 그려 넣어요.
 
 다음 글에서는 이 지도(위키)를 **계층적으로** 쌓아서, 커져도 안 무거워지게 하는 방법을 정리해 볼게요.
+
+## 함께 읽으면 좋은 글
+
+- [RAG, CAG, KAG, LLM Wiki: AI에게 지식을 주는 방법 한 번에 비교](/posts/rag-cag-llm-wiki/)
+- [LLM Wiki를 계층적으로 쌓는 법: 커져도 안 무거운 지식베이스](/posts/hierarchical-llm-wiki/)

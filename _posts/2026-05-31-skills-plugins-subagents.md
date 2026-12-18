@@ -1,5 +1,6 @@
 ---
 title: "스킬, 플러그인, 서브에이전트: 뭐가 다르고 언제 뭘 쓰나"
+description: "Claude Code의 스킬, 플러그인, 서브에이전트, 훅, MCP 차이를 한 표로 정리하고, 상황별로 무엇을 쓰면 좋은지 알려드려요."
 date: 2026-05-31 21:00:00 +0900
 categories: [개발 탐구]
 tags: [ai, claude-code, skills, plugins, subagents]
@@ -97,3 +98,8 @@ CLAUDE.md에 다 적으면 [매번 토큰을 먹지만](/posts/hierarchical-md-f
 > 규칙은 CLAUDE.md, 절차는 스킬, 분업은 서브에이전트, 강제는 훅, 그리고 플러그인은 **그걸 담는 상자**예요.
 
 처음엔 CLAUDE.md 하나로 시작해서, 같은 설명을 세 번 하게 되면 그때 스킬로 빼 보세요. 😄 <span class="emo inspector"></span>
+
+## 함께 읽으면 좋은 글
+
+- [서브에이전트와 에이전트 팀: AI 한 명 말고 AI 팀으로 일하기](/posts/subagents-and-agent-teams/)
+- [하네스 엔지니어링: 모델보다 '모델을 감싸는 틀'이 중요한 이유](/posts/harness-engineering/)

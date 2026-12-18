@@ -1,5 +1,6 @@
 ---
 title: "Orca 소개: 작업마다 worktree 하나, 에이전트 하나"
+description: "Orca 소개: git worktree마다 AI 코딩 에이전트를 하나씩 붙여 여러 작업을 동시에 진행하는 데스크톱 앱과 사용법을 정리했어요."
 date: 2026-09-27 21:30:00 +0900
 categories: [개발 탐구]
 tags: [orca, ai, claude-code, codex, git-worktree]
@@ -113,3 +114,8 @@ orca skills install --skill orca-cli --skill orchestration
 > Orca는 **작업마다 worktree를 나눠서, 에이전트 여러 명이 서로 부딪히지 않고 병렬로 일하게 해주는** 앱이에요.
 
 에이전트를 "한 명씩 차례로"에서 "여러 명 동시에"로 넘어가고 싶을 때, 가장 먼저 추천하는 도구예요. 😄
+
+## 함께 읽으면 좋은 글
+
+- [herdr 사용법: 터미널 하나에서 AI 에이전트 여러 명 부리기](/posts/herdr-guide/)
+- [서브에이전트와 에이전트 팀: AI 한 명 말고 AI 팀으로 일하기](/posts/subagents-and-agent-teams/)

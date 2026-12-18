@@ -1,5 +1,6 @@
 ---
 title: "Claude vs Claude Code, ChatGPT vs Codex? 그리고 CLI가 대체 뭐예요"
+description: "Claude와 Claude Code, ChatGPT와 Codex는 뭐가 다를까요? 대화형 AI와 코딩 에이전트의 차이, 그리고 CLI가 뭔지(뭐에요?) 쉽게 설명해요."
 date: 2026-07-05 21:00:00 +0900
 categories: [AI 궁금증]
 tags: [ai, claude, claude-code, chatgpt, codex, cli]
@@ -91,3 +92,8 @@ codex       # Codex 시작
 > Claude·ChatGPT는 **대화로 알려주는 AI**, Claude Code·Codex는 **내 폴더에서 직접 일하는 AI**, 그리고 CLI는 **글자로 명령하는 화면**이에요.
 
 다음 글부터는 Claude Code와 Codex를 실제로 어떻게 쓰는지 하나씩 알려드릴게요. 😄
+
+## 함께 읽으면 좋은 글
+
+- [Claude Code 처음 써보기: 설치부터 잘 쓰는 습관까지](/posts/claude-code-guide/)
+- [Codex 처음 써보기: Claude Code와 뭐가 다를까](/posts/codex-guide/)

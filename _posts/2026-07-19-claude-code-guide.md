@@ -1,5 +1,6 @@
 ---
 title: "Claude Code 처음 써보기: 설치부터 잘 쓰는 습관까지"
+description: "Claude Code 사용법을 처음부터 알려드려요. 설치, 첫 실행, CLAUDE.md, 계획 모드, 자주 쓰는 단축키와 잘 쓰는 습관까지 정리했어요."
 date: 2026-07-19 21:00:00 +0900
 categories: [AI 활용법]
 tags: [ai, claude-code, cli, 사용법]
@@ -89,3 +90,8 @@ Claude Code가 **어떤 파일을 만들지 보여주고 허락을 구해요.** 
 > `claude`로 시작하고, `CLAUDE.md`에 규칙을 적고, 큰일은 **계획 → 실행 → 확인** 순서로.
 
 다음 글에서는 OpenAI의 **Codex** 사용법을 정리해 볼게요. 둘을 비교해 보면 더 재밌어요. 😄
+
+## 함께 읽으면 좋은 글
+
+- [Claude vs Claude Code, ChatGPT vs Codex? 그리고 CLI가 대체 뭐예요](/posts/claude-code-codex-cli/)
+- [Codex 처음 써보기: Claude Code와 뭐가 다를까](/posts/codex-guide/)

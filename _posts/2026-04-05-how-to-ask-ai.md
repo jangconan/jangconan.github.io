@@ -1,5 +1,6 @@
 ---
 title: "AI한테 질문 잘하는 방법, 딱 5가지만 기억하세요"
+description: "ChatGPT, Claude에게 질문 잘하는 방법 5가지. 원하는 답을 얻는 프롬프트 작성법을 예시와 함께 정리했어요."
 date: 2026-04-05 22:05:00 +0900
 categories: [AI 활용법]
 tags: [chatgpt, ai, 프롬프트]
@@ -88,3 +89,8 @@ AI한테 뭘 물어봤는데 답이 영 시원찮았던 적 있으세요?
 다음에 AI한테 물어볼 때 **"상황 한 줄"** 만 더 붙여보세요. 그것만으로도 답이 달라지는 게 느껴질 거예요. 😄
 
 <span class="emo emo-center sleepy"></span>
+
+## 함께 읽으면 좋은 글
+
+- [AI한테 내 글 다듬어 달라고 하는 법 (바로 쓰는 부탁 문장 모음)](/posts/ask-ai-to-polish-writing/)
+- [프롬프트보다 중요해진 것: 컨텍스트 엔지니어링](/posts/context-engineering/)

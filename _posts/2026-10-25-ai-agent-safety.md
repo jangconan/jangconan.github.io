@@ -1,5 +1,6 @@
 ---
 title: "AI 작업 환경에 안전장치 거는 법: 권한, 훅, 검증 에이전트"
+description: "Claude Code 같은 AI 에이전트에 권한 모드, 허용·차단 목록, 훅, 읽기 전용 검증 에이전트로 안전장치를 거는 방법을 정리했어요."
 date: 2026-10-25 21:20:00 +0900
 categories: [개발 탐구]
 tags: [ai, claude-code, 보안, hooks, permissions]
@@ -92,3 +93,8 @@ Claude Code에는 권한 모드가 있어요. `Shift+Tab`이나 `--permission-mo
 > 부탁은 프롬프트로, 규칙은 권한으로, 절대 안 되는 건 **훅으로** 막고, 검증은 **고칠 수 없는 에이전트**에게 맡겨요.
 
 안전장치는 AI를 못 믿어서가 아니라, **더 많이 맡기기 위해** 거는 거예요. 😄
+
+## 함께 읽으면 좋은 글
+
+- [하네스 엔지니어링: 모델보다 '모델을 감싸는 틀'이 중요한 이유](/posts/harness-engineering/)
+- [MCP가 뭐예요? AI에게 손발 달아주기](/posts/what-is-mcp/)

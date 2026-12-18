@@ -1,5 +1,6 @@
 ---
 title: "바이브 코딩이 뭐예요? 말로 하는 코딩 시작하기"
+description: "바이브 코딩이 뭐예요(뭐에요)? 말로 설명하면 AI가 코드를 짜주는 바이브 코딩의 뜻과, 처음 시작할 때 알아둘 점을 정리했어요."
 date: 2026-10-18 21:00:00 +0900
 categories: [AI 활용법]
 tags: [ai, 바이브코딩, claude-code, 코딩]
@@ -66,3 +67,8 @@ AI가 "다 만들었어요!"라고 해도, **직접 열어서 눌러보기 전�
 > 바이브 코딩은 **말로 설명하면 AI가 코드를 짜는 것**이고, 잘하는 비결은 **맥락을 파일로 남기고 결과를 직접 확인하는 것**이에요.
 
 처음엔 "내 할 일 목록 앱" 같은 작은 것부터 만들어 보세요. 생각보다 훨씬 재밌어요. 😄 <span class="emo sleepy"></span>
+
+## 함께 읽으면 좋은 글
+
+- [Claude Code 처음 써보기: 설치부터 잘 쓰는 습관까지](/posts/claude-code-guide/)
+- [Claude vs Claude Code, ChatGPT vs Codex? 그리고 CLI가 대체 뭐예요](/posts/claude-code-codex-cli/)

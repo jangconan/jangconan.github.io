@@ -1,5 +1,6 @@
 ---
 title: "Codex 처음 써보기: Claude Code와 뭐가 다를까"
+description: "OpenAI Codex 사용법. 설치와 로그인, AGENTS.md, 승인 단계와 샌드박스, codex exec, 그리고 Claude Code와의 차이까지 정리했어요."
 date: 2026-08-02 21:00:00 +0900
 categories: [AI 활용법]
 tags: [ai, codex, openai, cli, 사용법]
@@ -98,3 +99,8 @@ codex exec "README.md를 읽고 설치 방법이 빠진 부분을 알려줘"
 > Codex는 ChatGPT 계정으로 쓰는 코딩 에이전트예요. `AGENTS.md`로 규칙을 주고, **승인 단계와 샌드박스**로 안전하게 시작하세요.
 
 Claude Code와 Codex, 둘 다 써보고 손에 맞는 쪽을 고르면 돼요. 아니면 둘 다 쓰거나요. 😄
+
+## 함께 읽으면 좋은 글
+
+- [Claude Code 처음 써보기: 설치부터 잘 쓰는 습관까지](/posts/claude-code-guide/)
+- [Claude vs Claude Code, ChatGPT vs Codex? 그리고 CLI가 대체 뭐예요](/posts/claude-code-codex-cli/)

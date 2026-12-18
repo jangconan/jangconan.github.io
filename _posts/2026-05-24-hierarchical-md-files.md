@@ -1,5 +1,6 @@
 ---
 title: "md 파일을 계층으로 쌓으면 AI가 덜 헤매는 이유"
+description: "CLAUDE.md, AGENTS.md를 계층으로 나눠 쓰면 AI 에이전트가 덜 헤매고 토큰도 아끼는 이유, 그리고 실제 구성 예시를 정리했어요."
 date: 2026-05-24 21:10:00 +0900
 categories: [개발 탐구]
 tags: [ai, claude-code, markdown, context-engineering]
@@ -78,3 +79,8 @@ Claude Code는 지금 작업하는 폴더에서 **위로 올라가며** `CLAUDE.
 > md 파일을 **넓은 규칙부터 좁은 규칙까지 계층으로** 두면, AI는 필요한 것만 읽고 나는 한 곳만 고치면 돼요.
 
 다음 개발 탐구 글에서는 이 방식을 **지식 관리**로 넓힌 LLM Wiki와 Obsidian 이야기를 해볼게요.
+
+## 함께 읽으면 좋은 글
+
+- [AI 에이전트한테 주는 md 파일, 용도별로 나눠 쓰는 법](/posts/md-files-for-ai-agents/)
+- [LLM Wiki를 계층적으로 쌓는 법: 커져도 안 무거운 지식베이스](/posts/hierarchical-llm-wiki/)

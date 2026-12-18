@@ -1,5 +1,6 @@
 ---
 title: "herdr 사용법: 터미널 하나에서 AI 에이전트 여러 명 부리기"
+description: "herdr 사용법: 터미널 하나에서 Claude Code, Codex 같은 AI 코딩 에이전트 여러 개를 나눠 돌리고 관리하는 방법을 정리했어요."
 date: 2026-07-26 21:20:00 +0900
 categories: [개발 탐구]
 tags: [herdr, ai, claude-code, codex, terminal]
@@ -123,3 +124,8 @@ herdr agent read reviewer --source recent-unwrapped --lines 120
 > herdr는 **에이전트 여러 명을 한 터미널에 앉혀 두고, 나를 부르는 에이전트만 골라 보게 해주는** 도구예요.
 
 에이전트를 하나만 쓰다가 둘 이상으로 늘리는 순간, 한 번 써볼 만해요. 😄
+
+## 함께 읽으면 좋은 글
+
+- [Orca 소개: 작업마다 worktree 하나, 에이전트 하나](/posts/orca-intro/)
+- [서브에이전트와 에이전트 팀: AI 한 명 말고 AI 팀으로 일하기](/posts/subagents-and-agent-teams/)

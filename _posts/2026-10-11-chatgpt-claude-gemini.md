@@ -1,5 +1,6 @@
 ---
 title: "ChatGPT, Claude, Gemini 뭐가 달라요? 이렇게 골라 쓰세요"
+description: "ChatGPT, Claude, Gemini는 뭐가 다를까요? 글쓰기, 코딩, 검색, 문서 정리 같은 상황별로 어떤 AI를 골라 쓰면 좋은지 정리했어요."
 date: 2026-10-11 21:40:00 +0900
 categories: [AI 활용법]
 tags: [chatgpt, claude, gemini, ai]
@@ -49,3 +50,8 @@ ChatGPT, Claude, Gemini… 😵‍💫
 > 셋 다 잘해요. **내가 자주 쓰는 서비스와 잘 맞는 걸** 골라서, 편하게 써보세요.
 
 결국 제일 좋은 AI는 **내가 자주 열어보는 AI**랍니다. 😄
+
+## 함께 읽으면 좋은 글
+
+- [Claude vs Claude Code, ChatGPT vs Codex? 그리고 CLI가 대체 뭐예요](/posts/claude-code-codex-cli/)
+- [AI한테 질문 잘하는 방법, 딱 5가지만 기억하세요](/posts/how-to-ask-ai/)

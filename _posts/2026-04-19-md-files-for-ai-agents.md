@@ -1,5 +1,6 @@
 ---
 title: "AI 에이전트한테 주는 md 파일, 용도별로 나눠 쓰는 법"
+description: "CLAUDE.md, AGENTS.md 같은 AI 에이전트용 md 파일을 용도별로 나눠 쓰는 방법. 어떤 내용을 어디에 적어야 AI가 잘 따르는지 정리했어요."
 date: 2026-04-19 21:30:00 +0900
 categories: [개발 탐구]
 tags: [ai, claude-code, codex, markdown, context-engineering]
@@ -101,3 +102,8 @@ md 파일도 코드처럼 **같이 리뷰하고 같이 고치는 대상**이라�
 > md 파일은 **누가, 언제 읽는지**로 나눠요. 매번 읽는 건 짧게, 가끔 읽는 건 따로.
 
 머지않아 이 md 파일들을 **계층으로 쌓으면 왜 효율적인지**도 이어서 풀어볼게요. <span class="emo sleepy"></span>
+
+## 함께 읽으면 좋은 글
+
+- [md 파일을 계층으로 쌓으면 AI가 덜 헤매는 이유](/posts/hierarchical-md-files/)
+- [스킬, 플러그인, 서브에이전트: 뭐가 다르고 언제 뭘 쓰나](/posts/skills-plugins-subagents/)

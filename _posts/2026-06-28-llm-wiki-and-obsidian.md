@@ -1,5 +1,6 @@
 ---
 title: "LLM Wiki와 Obsidian: AI가 정리해주는 나만의 지식베이스"
+description: "LLM Wiki가 뭔지, Obsidian과 AI로 나만의 지식베이스를 만드는 방법을 실제 사용 예시와 함께 소개해요."
 date: 2026-06-28 21:00:00 +0900
 categories: [개발 탐구]
 tags: [ai, obsidian, llm-wiki, 지식관리, markdown]
@@ -92,3 +93,8 @@ my-vault/
 > Obsidian은 **AI가 읽고 쓸 수 있는 md 폴더**이고, LLM Wiki는 그 폴더를 **AI가 계속 정리·연결하게 하는 방식**이에요.
 
 정리는 AI한테 맡기고, 나는 **질문하고 판단하는 데** 시간을 쓰는 것. 이게 요즘 제가 제일 만족하는 공부법이에요. 😄
+
+## 함께 읽으면 좋은 글
+
+- [RAG, CAG, KAG, LLM Wiki: AI에게 지식을 주는 방법 한 번에 비교](/posts/rag-cag-llm-wiki/)
+- [LLM Wiki를 계층적으로 쌓는 법: 커져도 안 무거운 지식베이스](/posts/hierarchical-llm-wiki/)

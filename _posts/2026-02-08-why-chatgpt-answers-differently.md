@@ -1,5 +1,6 @@
 ---
 title: "ChatGPT는 왜 똑같이 물어봐도 매번 다르게 대답할까?"
+description: "ChatGPT에 같은 질문을 해도 답이 매번 다른 이유를 쉽게 풀었어요. AI가 다음 단어를 확률로 고르는 원리와, 답을 일정하게 받는 요령까지 알려드려요."
 date: 2026-02-08 21:10:00 +0900
 categories: [AI 궁금증]
 tags: [chatgpt, ai, llm]
@@ -71,3 +72,8 @@ ChatGPT는 그걸 어마어마하게 잘하는 버전이라고 생각하시면 �
 
 
 다음 글에서는 "AI는 왜 가끔 그럴듯한 거짓말을 할까?"를 가볍게 풀어볼게요! <span class="emo sleepy"></span>
+
+## 함께 읽으면 좋은 글
+
+- [AI는 왜 그럴듯한 거짓말을 할까?](/posts/why-ai-hallucinates/)
+- [AI한테 질문 잘하는 방법, 딱 5가지만 기억하세요](/posts/how-to-ask-ai/)

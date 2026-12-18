@@ -1,5 +1,6 @@
 ---
 title: "RAG, CAG, KAG, LLM Wiki: AI에게 지식을 주는 방법 한 번에 비교"
+description: "RAG, CAG, KAG, LLM Wiki가 각각 뭔지, AI에게 지식을 주는 방법들을 장단점과 함께 표로 한 번에 비교했어요."
 date: 2026-11-08 21:00:00 +0900
 categories: [개발 탐구]
 tags: [ai, rag, cag, llm-wiki, 검색]
@@ -103,3 +104,8 @@ AI는 [공부를 마감한 날 이후의 일](/posts/why-ai-doesnt-know-news/)�
 > RAG는 **찾아서**, CAG는 **미리 읽혀서**, KAG는 **관계를 그려서**, LLM Wiki는 **미리 정리해서** 지식을 넣어줘요.
 
 다음 글에서는 이 중 **RAG와 LLM Wiki를 같이 쓰는 방법**을 제 생각과 함께 풀어볼게요.
+
+## 함께 읽으면 좋은 글
+
+- [RAG와 LLM Wiki, 둘 중 하나 말고 같이 쓰기](/posts/rag-with-llm-wiki/)
+- [LLM Wiki와 Obsidian: AI가 정리해주는 나만의 지식베이스](/posts/llm-wiki-and-obsidian/)

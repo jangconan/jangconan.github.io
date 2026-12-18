@@ -1,5 +1,6 @@
 ---
 title: "ChatGPT는 왜 최신 뉴스를 모를까?"
+description: "ChatGPT가 최신 뉴스를 모르는 이유를 쉽게 설명해요. 학습 기준일(knowledge cutoff)이 뭔지, 웹 검색 기능과는 어떻게 다른지까지 정리했어요."
 date: 2026-03-15 21:30:00 +0900
 categories: [AI 궁금증]
 tags: [chatgpt, ai, 검색]
@@ -55,3 +56,8 @@ AI가 "이건 검색이 필요하겠다" 판단할 때만 하거나, 검색 기�
 > AI는 **공부를 마감한 날 이후 일은 모르고**, 검색을 해야만 최신 소식을 알 수 있어요.
 
 다음 글에서는 "AI한테 질문 잘하는 방법"을 알려드릴게요. <span class="emo sleepy"></span>
+
+## 함께 읽으면 좋은 글
+
+- [AI는 왜 그럴듯한 거짓말을 할까?](/posts/why-ai-hallucinates/)
+- [RAG, CAG, KAG, LLM Wiki: AI에게 지식을 주는 방법 한 번에 비교](/posts/rag-cag-llm-wiki/)

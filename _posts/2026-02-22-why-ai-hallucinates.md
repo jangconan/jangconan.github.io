@@ -1,5 +1,6 @@
 ---
 title: "AI는 왜 그럴듯한 거짓말을 할까?"
+description: "AI 할루시네이션(환각)이 뭔지, ChatGPT가 왜 그럴듯한 거짓말을 하는지, 그리고 속지 않게 확인하는 방법을 쉽게 정리했어요."
 date: 2026-02-22 20:40:00 +0900
 categories: [AI 궁금증]
 tags: [chatgpt, ai, 할루시네이션]
@@ -69,3 +70,8 @@ AI는 똑똑한 친구지만, 가끔 아는 척하는 친구이기도 해요.
 **"오, 그래? 근데 진짜야?"** 하고 한 번만 되물어 주면 충분해요. 😄
 
 다음 글에서는 "ChatGPT는 왜 최신 뉴스를 모를까?"를 가볍게 풀어볼게요!
+
+## 함께 읽으면 좋은 글
+
+- [ChatGPT는 왜 똑같이 물어봐도 매번 다르게 대답할까?](/posts/why-chatgpt-answers-differently/)
+- [ChatGPT는 왜 최신 뉴스를 모를까?](/posts/why-ai-doesnt-know-news/)

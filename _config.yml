@@ -16,10 +16,10 @@ timezone: Asia/Seoul
 
 title: Conan's Dev Guide
 
-tagline: 비전공자도 따라올 수 있는 개발 안내서
+tagline: 개발이랑 AI, 궁금했던 거 가볍게 풀어봐요
 
 description: >- # used by seo meta and the atom feed
-  비전공자와 개발 입문자를 위해 개발, 인프라, AI 도구를 쉽게 풀어 쓰는 블로그입니다.
+  개발과 AI에 대해 궁금했던 것들을 가볍고 쉽게 풀어보는 블로그입니다.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.

@@ -75,3 +75,4 @@ AI한테 "랜딩 페이지 만들어줘" 해보면 신기하게 다 비슷하게
 
 - [바이브 코딩이 뭐예요? 말로 하는 코딩 시작하기](/posts/what-is-vibe-coding/)
 - [프롬프트보다 중요해진 것: 컨텍스트 엔지니어링](/posts/context-engineering/)
+- [AI가 쓴 글은 왜 티가 날까? 말투에서 AI 티 지우는 법](/posts/remove-ai-tone-in-writing/)

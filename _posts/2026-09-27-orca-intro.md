@@ -18,6 +18,9 @@ tags: [orca, ai, claude-code, codex, git-worktree]
 
 Claude Code, Codex, OpenCode, Pi 같은 **터미널 에이전트를 나란히 돌리는 데스크톱 앱**이에요. macOS, Windows, Linux 모두 돼요.
 
+![Orca 실행 화면](/assets/img/posts/orca-screenshot.jpg)
+_Orca 실행 화면. 왼쪽에 작업(worktree) 목록, 가운데에 Claude Code와 Codex 터미널, 오른쪽에 파일 트리와 모바일 컴패니언 앱이 보여요. (출처: [Orca 공식 저장소](https://github.com/stablyai/orca), MIT)_
+
 핵심 아이디어는 한 줄이에요.
 
 > **작업 하나 = worktree 하나 = 에이전트 하나**

@@ -21,6 +21,9 @@ tmux 같은 **터미널 멀티플렉서**인데, **코딩 에이전트를 위해
 - 화면을 **Workspace > Tab > Pane** 세 단계로 나눠요
 - 사이드바에서 에이전트마다 **지금 상태**를 보여줘요
 
+![herdr 실행 화면](/assets/img/posts/herdr-screenshot.jpg)
+_herdr 실행 화면. 왼쪽 사이드바에 워크스페이스와 에이전트 상태(idle, working)가 보이고, 오른쪽에 Codex와 Claude Code가 나란히 떠 있어요. (출처: [herdr 공식 저장소](https://github.com/herdrdev/herdr), Apache-2.0)_
+
 구조는 이렇게 생각하면 쉬워요.
 
 | 단위 | 의미 | 예시 |

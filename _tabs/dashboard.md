@@ -1,5 +1,5 @@
 ---
-title: 대시보드
+title: dashboard
 icon: fas fa-chart-line
 order: 5
 ---

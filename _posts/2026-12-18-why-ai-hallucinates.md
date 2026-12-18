@@ -10,16 +10,12 @@ ChatGPT한테 "○○에 대해 알려줘" 했더니, 술술 자신 있게 설�
 
 저자 이름도, 출판 연도도, 심지어 줄거리까지 너무 그럴듯해서 깜빡 속을 뻔했죠.
 
-![미심쩍은 표정](/assets/img/emoji/smug-girl.png){: width="110" .normal}
-
-"아니, 모르면 모른다고 하지 왜 지어내?"
+<span class="emo emo-side doubt"></span>"아니, 모르면 모른다고 하지 왜 지어내?"
 
 오늘은 AI가 왜 이런 **그럴듯한 거짓말**을 하는지 가볍게 풀어볼게요.
 참고로 이런 현상을 개발자들은 **할루시네이션(hallucination, 환각)** 이라고 불러요.
 
-## AI는 '정답'이 아니라 '그럴듯한 말'을 만들어요
-
-![설명하는 박사님](/assets/img/emoji/happy-professor.png){: width="110" .normal}
+## AI는 '정답'이 아니라 '그럴듯한 말'을 만들어요 <span class="emo professor"></span>
 
 [지난 글](/posts/why-chatgpt-answers-differently/)에서 AI는 **다음에 올 단어를 하나씩 고르는 선수**라고 했던 거 기억나세요?
 
@@ -37,14 +33,10 @@ AI는 그 자리에 **그럴듯한 이름**을 넣어요. 그 사람이 진짜 �
 AI도 비슷해요.
 배운 적 없는 내용이나 아주 최근 일, 잘 알려지지 않은 정보를 물으면 "모르겠어요" 대신 **가장 그럴듯한 문장**을 만들어 버리는 경우가 많아요.
 
-![씩 웃는 그림자](/assets/img/emoji/sly-shadow.png){: width="110" .normal}
-
-게다가 말투는 늘 자신만만해요.
+<span class="emo emo-side-left shadow"></span>게다가 말투는 늘 자신만만해요.
 틀린 내용도 맞는 내용이랑 **똑같이 당당한 말투**로 말하니까, 우리가 구분하기가 더 어려운 거죠.
 
-## 특히 조심해야 하는 질문
-
-![진지한 경감](/assets/img/emoji/serious-inspector.png){: width="110" .normal}
+## 특히 조심해야 하는 질문 <span class="emo inspector"></span>
 
 이런 질문에서는 거짓말이 더 잘 나와요.
 
@@ -56,9 +48,7 @@ AI도 비슷해요.
 | 잘 안 알려진 **사람·가게·회사** | 정보가 적을수록 빈칸을 상상으로 채워요 |
 | 법·병원·돈 관련 **중요한 결정** | 틀렸을 때 손해가 커요 |
 
-## 그럼 어떻게 써야 할까?
-
-![브이 하는 탐정](/assets/img/emoji/conan-peace.png){: width="110" .normal}
+## 그럼 어떻게 써야 할까? <span class="emo peace"></span>
 
 거짓말을 한다고 해서 AI를 못 쓸 건 아니에요. 요령만 알면 돼요. 💡
 
@@ -78,6 +68,4 @@ AI도 비슷해요.
 AI는 똑똑한 친구지만, 가끔 아는 척하는 친구이기도 해요.
 **"오, 그래? 근데 진짜야?"** 하고 한 번만 되물어 주면 충분해요. 😄
 
-![꾸벅 조는 탐정](/assets/img/emoji/sleepy-detective.png){: width="110" .normal}
-
-다음 글에서는 "AI한테 질문을 잘하는 방법"을 가볍게 풀어볼게요!
+<span class="emo emo-side sleepy"></span>다음 글에서는 "AI한테 질문을 잘하는 방법"을 가볍게 풀어볼게요!

@@ -1,0 +1,48 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* character emoji: <span class="emo professor"></span> */
+.emo {
+  display: inline-block;
+  width: 1.7em;
+  height: 1.7em;
+  margin-left: 0.3em;
+  vertical-align: -0.4em;
+  background: center / contain no-repeat;
+}
+
+/* floated next to a paragraph: <span class="emo emo-side peace"></span> */
+.emo.emo-side {
+  float: right;
+  width: 64px;
+  height: 64px;
+  margin: 0 0 0.5rem 1rem;
+}
+
+.emo.emo-side-left {
+  float: left;
+  width: 64px;
+  height: 64px;
+  margin: 0 1rem 0.5rem 0;
+}
+
+.emo.peace { background-image: url('/assets/img/emoji/conan-peace.png'); }
+.emo.professor { background-image: url('/assets/img/emoji/happy-professor.png'); }
+.emo.doubt { background-image: url('/assets/img/emoji/smug-girl.png'); }
+.emo.shadow { background-image: url('/assets/img/emoji/sly-shadow.png'); }
+.emo.sleepy { background-image: url('/assets/img/emoji/sleepy-detective.png'); }
+.emo.inspector { background-image: url('/assets/img/emoji/serious-inspector.png'); }
+.emo.thief { background-image: url('/assets/img/emoji/smug-thief.png'); }

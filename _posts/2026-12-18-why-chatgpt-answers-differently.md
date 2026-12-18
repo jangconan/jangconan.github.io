@@ -12,14 +12,10 @@ ChatGPT한테 뭔가 물어봤는데 답이 좀 애매해서, "다시 생성" �
 
 "어? 아까는 A라며? 너 대체 뭐가 맞는 거야?"
 
-![의심하는 표정](/assets/img/emoji/smug-girl.png){: width="110" .normal}
-
-저도 처음엔 좀 당황했는데요, 알고 보면 이게 고장이 아니라 **원래 그렇게 만들어진 거**랍니다.
+<span class="emo emo-side doubt"></span>저도 처음엔 좀 당황했는데요, 알고 보면 이게 고장이 아니라 **원래 그렇게 만들어진 거**랍니다.
 오늘은 이 간지러운 궁금증을 가볍게 풀어볼게요.
 
-## AI는 사실 '다음 단어 맞히기' 선수예요
-
-![설명하는 박사님](/assets/img/emoji/happy-professor.png){: width="110" .normal}
+## AI는 사실 '다음 단어 맞히기' 선수예요 <span class="emo professor"></span>
 
 ChatGPT 같은 AI가 하는 일을 아주 단순하게 말하면 이거예요.
 
@@ -37,9 +33,7 @@ ChatGPT는 그걸 어마어마하게 잘하는 버전이라고 생각하시면 �
 | 집밥 | 20% |
 | 굶기 | 10% |
 
-## 그런데 왜 매번 1등만 고르지 않을까?
-
-![슬쩍 웃는 그림자](/assets/img/emoji/sly-shadow.png){: width="110" .normal}
+## 그런데 왜 매번 1등만 고르지 않을까? <span class="emo shadow"></span>
 
 여기서 포인트! AI는 무조건 1등(치킨)만 고르지 않아요.
 **주사위를 굴리듯이**, 가능성이 높은 단어를 더 자주 고르긴 하지만 가끔은 2등, 3등도 골라요. 🎲
@@ -61,9 +55,7 @@ ChatGPT는 그걸 어마어마하게 잘하는 버전이라고 생각하시면 �
 
 그래서 정확한 계산이나 요약을 맡길 땐 낮게, 아이디어나 글짓기를 맡길 땐 높게 쓰곤 해요.
 
-## 그럼 우리는 어떻게 쓰면 좋을까?
-
-![브이 하는 탐정](/assets/img/emoji/conan-peace.png){: width="110" .normal}
+## 그럼 우리는 어떻게 쓰면 좋을까? <span class="emo peace"></span>
 
 이걸 알고 나면 활용 팁이 생겨요. 💡
 
@@ -78,6 +70,4 @@ ChatGPT는 그걸 어마어마하게 잘하는 버전이라고 생각하시면 �
 다음에 "다시 생성" 버튼을 누를 땐, "오, 주사위 다시 굴리는구나" 하고 떠올려 보세요. 😄
 
 
-![꾸벅 조는 탐정](/assets/img/emoji/sleepy-detective.png){: width="110" .normal}
-
-다음 글에서는 "AI는 왜 가끔 그럴듯한 거짓말을 할까?"를 가볍게 풀어볼게요!
+<span class="emo emo-side-left sleepy"></span>다음 글에서는 "AI는 왜 가끔 그럴듯한 거짓말을 할까?"를 가볍게 풀어볼게요!

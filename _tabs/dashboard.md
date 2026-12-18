@@ -54,14 +54,14 @@ order: 5
 .gcd-range{display:flex;gap:.4rem}
 .gcd-range button{border:1px solid var(--main-border-color);background:var(--card-bg);color:var(--text-color);border-radius:.5rem;padding:.3rem .8rem;font-size:.85rem;cursor:pointer}
 .gcd-range button.on{background:var(--gcd-accent);border-color:var(--gcd-accent);color:#fff}
-.gcd-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1rem}
+.gcd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-bottom:1rem}
 .gcd-card{background:var(--card-bg);border:1px solid var(--main-border-color);border-radius:.8rem;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.2rem}
 .gcd-card strong{font-size:1.7rem;line-height:1.2;color:var(--heading-color)}
 .gcd-label{font-size:.85rem;color:var(--text-muted-color)}
 .gcd-card small{font-size:.75rem;color:var(--text-muted-color)}
-.gcd-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.gcd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
 .gcd-wide{grid-column:1/-1}
-.gcd-panel{background:var(--card-bg);border:1px solid var(--main-border-color);border-radius:.8rem;padding:1rem 1.2rem}
+.gcd-panel{min-width:0;background:var(--card-bg);border:1px solid var(--main-border-color);border-radius:.8rem;padding:1rem 1.2rem}
 .gcd-panel h3{font-size:1rem;margin:0 0 .8rem}
 .gcd-chart svg{width:100%;height:auto;display:block}
 .gcd-chart text{fill:var(--text-muted-color);font-size:10px}
@@ -71,7 +71,8 @@ order: 5
 .gcd-bar-track{height:.55rem;background:var(--main-border-color);border-radius:1rem;margin-top:.25rem;overflow:hidden}
 .gcd-bar-fill{height:100%;background:linear-gradient(90deg,var(--gcd-accent2),#f7c76b);border-radius:1rem;transition:width .6s}
 .gcd-table-wrap{max-height:22rem;overflow:auto}
-.gcd-table{width:100%;font-size:.82rem;border-collapse:collapse}
+.gcd-table{width:100%;table-layout:fixed;font-size:.82rem;border-collapse:collapse}
+.gcd-table td:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gcd-table th,.gcd-table td{padding:.45rem .3rem;border-bottom:1px solid var(--main-border-color);text-align:left}
 .gcd-table td:first-child,.gcd-table th:first-child{width:2.5rem;color:var(--text-muted-color)}
 .gcd-table td:last-child,.gcd-table th:last-child{text-align:right;width:3.5rem}
@@ -79,7 +80,7 @@ order: 5
 .gcd-more{margin-top:1.2rem}
 .gcd-more summary{cursor:pointer;font-weight:600}
 .gcd-more iframe{width:100%;height:75vh;border:1px solid var(--main-border-color);border-radius:.8rem;margin:.8rem 0 .4rem;background:#fff}
-@media (max-width:768px){.gcd-cards{grid-template-columns:repeat(2,1fr)}.gcd-grid{grid-template-columns:1fr}}
+@media (max-width:768px){.gcd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.gcd-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <script>
@@ -106,7 +107,7 @@ order: 5
   }
 
   function drawDaily(days) {
-    const w = 640, h = 200, pl = 28, pr = 8, pt = 10, pb = 24;
+    const w = 640, h = 200, pl = 28, pr = 18, pt = 10, pb = 24;
     const max = Math.max(4, ...days.map((d) => d.v));
     const step = (w - pl - pr) / Math.max(1, days.length - 1);
     const x = (i) => pl + i * step;

@@ -65,7 +65,7 @@ diff 화면에서 **줄마다 코멘트**를 달아서 에이전트한테 그대
 **6. PR 만들고 정리**
 커밋하고, 앱 안에서 PR(GitLab이면 MR)까지 만들고, 머지하면 worktree를 정리해요.
 
-## 같은 일을 두 에이전트에게 시켜 보기 <span class="emo emo-big-left thief"></span>
+## 같은 일을 두 에이전트에게 시켜 보기 <span class="emo thief"></span>
 
 worktree가 따로라서 재미있는 걸 할 수 있어요.
 **같은 작업을 Claude Code와 Codex한테 동시에** 맡기고, 결과를 비교해서 **더 나은 쪽을 머지**하는 거죠.

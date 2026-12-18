@@ -98,7 +98,7 @@ git worktree를 별도 워크스페이스로 열어줘서, 에이전트 둘이 *
 화면만 빠져나오고 에이전트는 계속 돌아요. 다음 날 `herdr`를 다시 치면 그대로 이어져요.
 원격 서버에서 돌리고 싶으면 `herdr --remote <ssh-host>`도 돼요.
 
-## 한 단계 더: 에이전트끼리 일 시키기 <span class="emo emo-big-left thief"></span>
+## 한 단계 더: 에이전트끼리 일 시키기 <span class="emo thief"></span>
 
 v0.7.5부터는 CLI로 **에이전트를 띄우고 일을 맡길 수** 있어요.
 

@@ -70,7 +70,7 @@ AI는 [공부를 마감한 날 이후의 일](/posts/why-ai-doesnt-know-news/)�
 - 👎 결국 파일을 찾아 읽는 방식이라 **양이 많아지면 무거워져요**
 - 👎 정리하는 비용이 들고, AI가 **틀리게 요약하면 그게 쌓여요**
 
-## 한 장으로 비교 <span class="emo emo-side-left shadow"></span>
+## 한 장으로 비교 <span class="emo shadow"></span>
 
 | 방식 | 언제 넣나 | 잘 맞는 곳 | 약점 |
 |---|---|---|---|
@@ -81,7 +81,7 @@ AI는 [공부를 마감한 날 이후의 일](/posts/why-ai-doesnt-know-news/)�
 | 에이전트 검색 | 질문할 때 직접 탐색 | 코드, 노트 폴더 | 문서가 많으면 느림 |
 | LLM Wiki | 미리 정리·연결 | 개인·팀 지식베이스 | 양이 많으면 무거움 |
 
-## 그래서 뭘 고르나요? <span class="emo emo-side peace"></span>
+## 그래서 뭘 고르나요? <span class="emo peace"></span>
 
 정답은 없고, 이 순서로 따져보면 돼요.
 

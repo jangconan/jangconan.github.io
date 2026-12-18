@@ -39,3 +39,8 @@
     --emo-lg: url('/assets/img/emoji/#{$f}.png');
   }
 }
+
+/* 떠 있는 이모티콘 옆에서 목록·코드·표 번호와 들여쓰기가 무너지지 않게 */
+.content ol, .content ul, .content blockquote, .content div[class*="highlighter-rouge"], .content .table-wrapper { display: flow-root; }
+.content h2, .content h3, .content h4 { clear: both; }
+.content h2 .emo, .content h3 .emo, .content h4 .emo { width: 1.4em; height: 1.4em; vertical-align: -0.3em; }

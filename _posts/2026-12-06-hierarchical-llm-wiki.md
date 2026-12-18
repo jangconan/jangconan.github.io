@@ -81,7 +81,7 @@ tags: [rag, cag]
 폴더마다 규칙 파일을 따로 두는 방법도 있지만, 저는 **루트 `AGENTS.md` 하나에 운영 규칙을 모으고** 폴더에는 `index.md`만 둬요.
 규칙이 흩어지면 [계층형 md](/posts/hierarchical-md-files/)에서 말한 "어느 쪽이 맞는지 헷갈리는" 문제가 그대로 생기거든요.
 
-## 정기 점검: 위키도 청소가 필요해요 <span class="emo emo-big-left thief"></span>
+## 정기 점검: 위키도 청소가 필요해요 <span class="emo thief"></span>
 
 계층은 한 번 만들면 끝이 아니에요. 저는 가끔 에이전트한테 **"지식베이스 점검해줘"** 를 시켜요.
 

@@ -72,7 +72,7 @@ Claude Code에는 권한 모드가 있어요. `Shift+Tab`이나 `--permission-mo
 
 [서브에이전트 글](/posts/subagents-and-agent-teams/)에서 말한 "조사와 검증은 따로"가 바로 이 이야기예요.
 
-## 5. 위험한 세 가지를 한 번에 주지 마세요 <span class="emo emo-big inspector"></span>
+## 5. 위험한 세 가지를 한 번에 주지 마세요 <span class="emo inspector"></span>
 
 무인으로 도는 에이전트라면 특히 이 셋을 조심해요.
 

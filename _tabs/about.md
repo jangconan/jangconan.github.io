@@ -16,3 +16,7 @@ order: 4
 
 - GitHub: [jangconan](https://github.com/jangconan)
 - LinkedIn: [jangconan](https://www.linkedin.com/in/jangconan/)
+
+---
+
+<small>블로그 캐릭터 이모티콘: [@ongong_land](https://www.threads.com/@ongong_land) 님 그림 (작가 허락을 받아 사용)</small>

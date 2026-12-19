@@ -12,5 +12,7 @@
     });
     new MutationObserver(fit).observe(document.body, { childList: true, subtree: true });
     window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    [0, 800, 2000].forEach((ms) => setTimeout(fit, ms));
   });
 </script>

@@ -1,6 +1,6 @@
 ---
 title: "AI가 만든 화면이 'AI스러운' 이유와 피하는 법"
-description: "AI가 만든 화면이 AI스러운 이유(AI 슬롭)와 피하는 법. DESIGN.md, 디자인 시스템, 참고 화면, 린트 도구로 다듬는 방법을 정리했어요."
+description: "보라색 그라데이션, 똑같은 카드, 이모지 아이콘처럼 AI가 만든 화면에서 반복되는 패턴과 DESIGN.md, 참고 화면, 린트로 다듬는 방법이에요."
 date: 2026-12-13 21:00:00 +0900
 categories: [개발 탐구]
 tags: [ai, 디자인, design-md, claude-code, frontend]

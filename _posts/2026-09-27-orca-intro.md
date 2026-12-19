@@ -1,6 +1,6 @@
 ---
 title: "Orca 소개: 작업마다 worktree 하나, 에이전트 하나"
-description: "Orca 소개: git worktree마다 AI 코딩 에이전트를 하나씩 붙여 여러 작업을 동시에 진행하는 데스크톱 앱과 사용법을 정리했어요."
+description: "작업마다 git worktree를 하나씩 만들고 AI 코딩 에이전트를 붙여 여러 일을 동시에 진행하는 방법. 데스크톱 앱 Orca의 구조와 사용 순서를 정리했어요."
 date: 2026-09-27 21:30:00 +0900
 categories: [개발 탐구]
 tags: [orca, ai, claude-code, codex, git-worktree]

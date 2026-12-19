@@ -1,6 +1,6 @@
 ---
 title: "MCP가 뭐예요? AI에게 손발 달아주기"
-description: "MCP가 뭐예요(뭐에요)? MCP(Model Context Protocol)는 AI가 노트, 캘린더, 시트 같은 서비스를 직접 쓰게 해주는 공통 규격이에요. 처음 듣는 분도 이해하게 쉽게 풀었어요."
+description: "AI가 노트, 캘린더, 시트 같은 서비스를 직접 쓰게 해 주는 공통 규격 MCP(Model Context Protocol). 연결 구조와 설정 예시, 처음 쓸 때 확인할 점까지 정리했어요."
 date: 2026-07-12 21:00:00 +0900
 categories: [AI 궁금증]
 tags: [ai, mcp, claude, 자동화]

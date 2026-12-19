@@ -1,6 +1,6 @@
 ---
 title: "AI는 내가 한 말을 기억할까?"
-description: "AI는 내가 한 말을 기억할까요? ChatGPT, Claude의 대화 기억, 컨텍스트 창, 메모리 기능의 차이를 쉽게 설명해요."
+description: "새 대화창을 열면 AI가 나를 처음 보는 것처럼 구는 이유. 대화 기억, 컨텍스트 창, 메모리 기능이 어떻게 다른지 쉽게 풀었어요."
 date: 2026-05-10 20:50:00 +0900
 categories: [AI 궁금증]
 tags: [chatgpt, ai, 기억]

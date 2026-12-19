@@ -1,6 +1,6 @@
 ---
 title: "herdr 사용법: 터미널 하나에서 AI 에이전트 여러 명 부리기"
-description: "herdr 사용법: 터미널 하나에서 Claude Code, Codex 같은 AI 코딩 에이전트 여러 개를 나눠 돌리고 관리하는 방법을 정리했어요."
+description: "터미널 하나에서 Claude Code, Codex 같은 코딩 에이전트 여러 개를 나눠 돌리고, 누가 일하고 누가 기다리는지 한눈에 보는 herdr 사용법이에요."
 date: 2026-07-26 21:20:00 +0900
 categories: [개발 탐구]
 tags: [herdr, ai, claude-code, codex, terminal]

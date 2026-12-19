@@ -1,6 +1,6 @@
 ---
 title: "Orca 오케스트레이션과 봇: AI 에이전트들에게 일을 나눠 맡기는 법"
-description: "Orca 오케스트레이션과 봇 사용법: 지휘 에이전트가 Claude, Codex 워커에게 일을 나눠 맡기고 결과를 돌려받는 구조, 교차 리뷰 예시, 오래 일하는 봇까지 정리했어요."
+description: "Claude가 고치고 Codex가 검토하는 교차 리뷰 예시로, 지휘 에이전트가 워커에게 일을 나눠 맡기고 결과를 돌려받는 구조와 오래 일하는 봇을 살펴봐요."
 date: 2026-12-17 21:00:00 +0900
 categories: [개발 탐구]
 tags: [orca, orchestration, ai-agent, claude-code, codex, bot]

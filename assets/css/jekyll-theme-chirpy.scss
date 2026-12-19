@@ -46,10 +46,10 @@
 .content h2 .emo, .content h3 .emo, .content h4 .emo { width: 1.4em; height: 1.4em; vertical-align: -0.3em; }
 
 /* 사이드바: 묶음 라벨(글 / 둘러보기 / 블로그)과 글 개수 */
-#sidebar .nav-group-label { list-style: none; width: 100%; padding: 1rem 0 0.35rem 2.5rem; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--sidebar-muted-color); opacity: .75; }
+#sidebar .nav-group-label { list-style: none; width: 100%; padding: 1rem 0 0.35rem 2.5rem; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--sidebar-muted-color); font-weight: 600; }
 #sidebar .nav-group-label:first-child { padding-top: 0; }
 #sidebar .nav .nav-item .nav-link { display: flex; align-items: center; }
-#sidebar .nav-count { margin-left: auto; margin-right: 0.25rem; font-size: 0.75rem; opacity: .6; }
+#sidebar .nav-count { margin-left: auto; margin-right: 0.25rem; font-size: 0.78rem; color: var(--sidebar-muted-color); }
 @media (min-width: 992px) {
   #sidebar .nav .nav-item { margin-bottom: 0.15rem; }
 }
@@ -255,7 +255,7 @@ html:root:root .code-header + .highlight { padding-top: 0.6rem; }
 @media (prefers-color-scheme: light) {
   :root:not([data-bs-theme]) .mermaid { --mm-fill: #ffffff; --mm-stroke: #7287fd; --mm-text: #4c4f69; --mm-line: #8c8fa1; --mm-label: #e6e9ef; }
 }
-.mermaid { text-align: center; margin: 1.25rem 0 0.5rem; }
+.mermaid { text-align: center; margin: 1.25rem 0 0.5rem; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .mermaid svg { max-width: 100%; height: auto; }
 .mermaid .node rect, .mermaid .node polygon, .mermaid .node circle, .mermaid .node path,
 .mermaid .actor, .mermaid rect.actor { fill: var(--mm-fill) !important; stroke: var(--mm-stroke) !important; stroke-width: 1.2px !important; }
@@ -266,3 +266,31 @@ html:root:root .code-header + .highlight { padding-top: 0.6rem; }
 .mermaid marker path, .mermaid #arrowhead path, .mermaid .arrowheadPath { fill: var(--mm-line) !important; stroke: var(--mm-line) !important; }
 .mermaid .edgeLabel, .mermaid .edgeLabel rect, .mermaid .edgeLabel p, .mermaid .labelBkg { background-color: var(--mm-label) !important; fill: var(--mm-label) !important; color: var(--mm-text) !important; }
 .mermaid .note { fill: var(--mm-label) !important; stroke: var(--mm-stroke) !important; }
+
+/* 모바일: 떠 있는 큰 이모티콘이 본문 폭을 덜 차지하게 */
+@media (max-width: 576px) {
+  .emo-big, .emo-big-left { width: 64px; height: 64px; }
+  .emo-side, .emo-side-left { width: 48px; height: 48px; }
+  .emo-center { width: 96px; height: 96px; }
+}
+/* 사이드바 보조 글자: 라이트 모드 대비 보강 */
+:root[data-bs-theme='light'] #sidebar .nav-group-label, :root[data-bs-theme='light'] #sidebar .nav-count { color: #5c5f77; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) #sidebar .nav-group-label, :root:not([data-bs-theme]) #sidebar .nav-count { color: #5c5f77; }
+}
+:root[data-bs-theme='dark'] #sidebar .nav-group-label, :root[data-bs-theme='dark'] #sidebar .nav-count { color: #a6adc8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) #sidebar .nav-group-label, :root:not([data-bs-theme]) #sidebar .nav-count { color: #a6adc8; }
+}
+
+/* 홈: 처음이라면 읽기 순서 */
+.start-here { margin: 0 0 1.5rem; padding: 1.1rem 1.25rem 1rem; border: 1px solid var(--sidebar-border, #313244); border-radius: 0.75rem; background: var(--card-bg); }
+.start-here-title { font-size: 1rem; font-weight: 600; margin: 0 0 0.75rem; color: var(--heading-color); }
+.start-here-list { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.start-here-list li { counter-increment: step; }
+.start-here-list a { display: block; height: 100%; padding: 0.7rem 0.85rem; border-radius: 0.5rem; background: var(--sidebar-hover-bg); color: var(--text-color); text-decoration: none; border-bottom: none; transition: transform .15s ease; }
+.start-here-list a:hover { transform: translateY(-2px); color: var(--link-color); }
+.start-step { display: block; font-size: 0.78rem; font-weight: 600; color: var(--link-color); margin-bottom: 0.25rem; }
+.start-step::before { content: counter(step) ". "; }
+.start-post { display: block; font-size: 0.9rem; line-height: 1.45; }
+@media (max-width: 768px) { .start-here-list { grid-template-columns: 1fr; } }

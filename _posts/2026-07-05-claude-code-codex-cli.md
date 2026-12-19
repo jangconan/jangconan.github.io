@@ -1,6 +1,6 @@
 ---
 title: "Claude vs Claude Code, ChatGPT vs Codex? 그리고 CLI가 대체 뭐예요"
-description: "Claude와 Claude Code, ChatGPT와 Codex는 뭐가 다를까요? 대화형 AI와 코딩 에이전트의 차이, 그리고 CLI가 뭔지(뭐에요?) 쉽게 설명해요."
+description: "채팅으로 답을 주는 AI와 내 폴더에서 직접 일하는 코딩 에이전트의 차이. Claude와 Claude Code, ChatGPT와 Codex, 그리고 CLI가 무엇인지 쉽게 설명해요."
 date: 2026-07-05 21:00:00 +0900
 categories: [AI 궁금증]
 tags: [ai, claude, claude-code, chatgpt, codex, cli]

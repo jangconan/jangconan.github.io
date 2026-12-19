@@ -1,0 +1,16 @@
+<!-- 오른쪽 패널: 최신 글 대신 추천 글 (홈 목록과 겹치지 않게) -->
+{% if site.data.reading.picks %}
+  <section id="access-lastmod">
+    <h2 class="panel-heading">추천 글</h2>
+    <ul class="content list-unstyled ps-0 pb-1 ms-1 mt-2">
+      {% for pick in site.data.reading.picks %}
+        {% assign post = site.posts | where: 'url', pick | first %}
+        {% if post %}
+          <li class="text-truncate lh-lg">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

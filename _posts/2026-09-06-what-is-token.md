@@ -1,6 +1,6 @@
 ---
 title: "토큰이 뭐길래 AI가 돈을 먹을까?"
-description: "AI 토큰이 뭔지(뭐에요?), ChatGPT와 Claude 요금이 왜 토큰으로 계산되는지, 캐시와 토큰 아끼는 습관까지 쉽게 설명해요."
+description: "AI 요금표에 나오는 토큰은 글을 자른 조각이에요. ChatGPT와 Claude 요금이 왜 토큰으로 계산되는지, 캐시와 토큰 아끼는 습관까지 쉽게 설명해요."
 date: 2026-09-06 20:40:00 +0900
 categories: [AI 궁금증]
 tags: [ai, 토큰, chatgpt, claude, 비용]

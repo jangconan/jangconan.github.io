@@ -1,12 +1,4 @@
-# 홈 "처음이라면" 읽기 순서 (위에서 아래로)
-start:
-  - url: /posts/why-chatgpt-answers-differently/
-    step: AI는 어떻게 답을 만들까
-  - url: /posts/how-to-ask-ai/
-    step: 질문 잘하는 법
-  - url: /posts/claude-code-codex-cli/
-    step: 일하는 AI, 코딩 에이전트
-# 오른쪽 패널 "추천 글"
+# 오른쪽 패널 "추천 글" (앞 3개는 홈 인기 글 조회가 안 될 때 대신 보여 줌)
 picks:
   - /posts/what-is-mcp/
   - /posts/what-is-token/

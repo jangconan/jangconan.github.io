@@ -46,23 +46,53 @@ layout: default
   {% endfor %}
 {% endif %}
 
-{% if paginator.page == 1 and site.data.reading.start %}
-  <section class="start-here" aria-label="처음이라면">
-    <h2 class="start-here-title"><i class="fas fa-route fa-fw me-1"></i>처음이라면 이 순서로 읽어 보세요</h2>
-    <ol class="start-here-list">
-      {% for item in site.data.reading.start %}
-        {% assign sp = site.posts | where: 'url', item.url | first %}
-        {% if sp %}
+{% if paginator.page == 1 %}
+  <section class="popular" aria-label="인기 글">
+    <h2 class="popular-title"><i class="fas fa-fire fa-fw me-1"></i>인기 글</h2>
+    <ol class="popular-list" id="popular-list">
+      {% for pick in site.data.reading.picks limit: 3 %}
+        {% assign pp = site.posts | where: 'url', pick | first %}
+        {% if pp %}
           <li>
-            <a href="{{ sp.url | relative_url }}">
-              <span class="start-step">{{ item.step }}</span>
-              <span class="start-post">{{ sp.title }}</span>
+            <a href="{{ pp.url | relative_url }}">
+              <span class="popular-cat">{{ pp.categories | first }}</span>
+              <span class="popular-post">{{ pp.title }}</span>
             </a>
           </li>
         {% endif %}
       {% endfor %}
     </ol>
   </section>
+  <script>
+    (function () {
+      const POSTS = [
+        {% for post in site.posts %}{ t: {{ post.title | jsonify }}, u: {{ post.url | relative_url | jsonify }}, c: {{ post.categories | first | jsonify }} },
+        {% endfor %}
+      ];
+      const KEY = 'popular-v1', TTL = 3600000;
+      const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+      const draw = (urls) => {
+        const list = document.getElementById('popular-list');
+        const top = urls.map((u) => POSTS.find((p) => p.u === u)).filter(Boolean).slice(0, 3);
+        if (!list || top.length < 3) return;
+        list.innerHTML = top.map((p) => '<li><a href="' + esc(p.u) + '"><span class="popular-cat">' + esc(p.c || '') + '</span><span class="popular-post">' + esc(p.t) + '</span></a></li>').join('');
+      };
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+        if (saved && Date.now() - saved.at < TTL) { draw(saved.urls); return; }
+      } catch (e) {}
+      const num = (v) => Number(String(v || '0').replace(/[^0-9]/g, '')) || 0;
+      Promise.all(POSTS.map((p, i) => fetch('https://jangconan.goatcounter.com/counter/' + encodeURIComponent(p.u) + '.json')
+        .then((r) => (r.ok ? r.json() : { count: 0 })).then((j) => ({ u: p.u, v: num(j.count), i: i })).catch(() => ({ u: p.u, v: 0, i: i }))))
+        .then((rows) => {
+          if (!rows.some((r) => r.v > 0)) return;
+          rows.sort((a, b) => b.v - a.v || a.i - b.i);
+          const urls = rows.slice(0, 3).map((r) => r.u);
+          try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), urls: urls })); } catch (e) {}
+          draw(urls);
+        });
+    })();
+  </script>
 {% endif %}
 
 <div id="post-list" class="flex-grow-1 px-xl-1">

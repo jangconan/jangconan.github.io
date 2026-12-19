@@ -4,6 +4,7 @@ description: "RAG와 LLM Wiki를 함께 쓰는 방법. Wiki는 지도, RAG는 �
 date: 2026-11-22 21:10:00 +0900
 categories: [개발 탐구]
 tags: [ai, rag, llm-wiki, 지식관리]
+mermaid: true
 ---
 
 [지난 글](/posts/rag-cag-llm-wiki/)에서 AI에게 지식을 주는 방법들을 비교했어요.
@@ -37,6 +38,27 @@ RAG만 쓰면 **조각은 찾는데 큰 그림**이 없어요. 매번 처음부�
  └─ 3. 다시 쓸 만한 답은 위키에 정리해서 넣는다 ← 지도 갱신
 ```
 
+에이전트 입장에서 순서대로 그려 보면 이래요.
+
+```mermaid
+sequenceDiagram
+  participant U as 나
+  participant A as 에이전트
+  participant W as 위키(지도)
+  participant R as RAG(창고)
+  U->>A: 질문
+  A->>W: 목차·요약 읽기
+  alt 위키로 충분
+    W-->>A: 요약과 링크
+  else 근거가 더 필요
+    A->>R: 출처 범위 안에서 원문 검색
+    R-->>A: 원문 조각
+    A->>W: 쓸 만한 답 정리해 넣기
+  end
+  A-->>U: 답 + 출처
+```
+_위키를 먼저 보고, 모자랄 때만 창고에 가요. 창고에서 찾은 건 다시 위키로 돌아가요._
+
 핵심은 세 가지예요.
 
 **1. 위키가 첫 진입점이에요.**
@@ -46,6 +68,27 @@ RAG만 쓰면 **조각은 찾는데 큰 그림**이 없어요. 매번 처음부�
 **2. RAG는 위키가 못 담는 것을 맡아요.**
 원문 PDF, 긴 회의록, 로그처럼 위키로 옮기기엔 너무 크거나 자주 바뀌는 것들이요.
 위키 문서에 **원문 출처**를 남겨 두면, RAG 검색 범위를 그 문서들로 좁힐 수도 있어요.
+
+창고 쪽, 그러니까 RAG 자체는 이렇게 돌아가요. 원문 조각을 벡터로 바꿔 두고, 질문 벡터와 가까운 조각을 꺼내 모델에 같이 넘기는 구조예요.
+
+![RAG 검색·생성 구조](/assets/img/posts/rag-with-llm-wiki/01-rag-scheme.png){: width="720" .shadow }
+_도메인 자료를 조각내 벡터 DB에 넣고(RETRIEVE), 질문과 합쳐(AUGMENT) 모델이 답을 만들어요(GENERATE). (출처: [Wikimedia Commons, Numiri](https://commons.wikimedia.org/wiki/File:Rag-scheme.png), CC BY 4.0)_
+
+위키 문서에 출처를 남기는 건 어렵지 않아요. 문서 앞머리에 몇 줄만 넣어 두면 돼요.
+
+```markdown
+---
+title: 프롬프트 캐싱 정리
+summary: 같은 앞부분을 다시 보낼 때 비용과 시간을 줄이는 기능
+sources:
+  - raw/articles/prompt-caching-guide.pdf
+  - raw/notes/2026-11-10-caching-test.md
+updated: 2026-11-20
+---
+```
+{: file="knowledge/ai/prompt-caching.md" }
+
+`sources`에 적힌 파일만 골라 검색하면 창고 전체를 뒤지지 않아도 돼요. `updated`는 원문과 어긋났는지 점검할 때 기준이 되고요. 필드 이름은 정해진 표준이 없으니 편한 대로 정하면 돼요. 위 내용도 예시예요.
 
 **3. 답은 다시 위키로 돌아가요.**
 RAG로 찾아낸 답 중 **또 쓸 만한 것**은 위키에 정리해요. 그러면 다음엔 창고까지 안 가도 되죠.

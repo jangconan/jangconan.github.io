@@ -4,6 +4,7 @@ description: "Claude Code 같은 AI 에이전트에 권한 모드, 허용·차�
 date: 2026-10-25 21:20:00 +0900
 categories: [개발 탐구]
 tags: [ai, claude-code, 보안, hooks, permissions]
+mermaid: true
 ---
 
 AI 에이전트한테 일을 많이 맡길수록 이런 걱정이 커져요.
@@ -27,6 +28,20 @@ AI 에이전트한테 일을 많이 맡길수록 이런 걱정이 커져요.
 | 5 | 격리 (worktree, 컨테이너) | 가장 강함 |
 
 중요한 건 **부탁만으로는 막을 수 없다**는 거예요. 위험한 것일수록 아래 단계로 내려서 막아요.
+
+에이전트가 명령 하나를 실행하려고 할 때, 실제로는 이런 문들을 차례로 지나가요.
+
+```mermaid
+flowchart LR
+  A["에이전트: 명령 실행"] --> C{"훅 검사"}
+  C -->|막음| X["실행 안 함"]
+  C -->|통과| B{"차단 목록?"}
+  B -->|걸림| X
+  B -->|통과| D{"허용 목록?"}
+  D -->|없음| E["나에게 물어봄"]
+  D -->|있음| F["실행"]
+```
+_명령 하나가 실행되기까지 지나는 문. 정확한 순서는 도구와 버전마다 조금씩 달라요._
 
 ## 1. 권한 모드 고르기
 
@@ -65,10 +80,62 @@ Claude Code에는 권한 모드가 있어요. `Shift+Tab`이나 `--permission-mo
 - **파일 수정 직후**: 포매터 자동 실행
 - **작업 종료 시**: 무엇을 했는지 기록 남기기
 
+예를 들어 "셸 실행 직전 검사"는 `settings.json`에 이렇게 걸어요. `PreToolUse`는 도구를 쓰기 직전, `matcher`는 어떤 도구에 걸지를 뜻해요.
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-danger.sh" }
+        ]
+      }
+    ]
+  }
+}
+```
+{: file=".claude/settings.json" }
+
+훅 스크립트는 실행하려는 명령을 입력(JSON)으로 받아요. 위험하면 **종료 코드 2**로 끝내서 막고, 이유를 적어 주면 에이전트도 왜 막혔는지 알 수 있어요.
+
+```bash
+#!/bin/bash
+# 예시: 위험한 명령 패턴이면 막기 (jq 필요)
+cmd=$(jq -r '.tool_input.command // ""')
+
+if echo "$cmd" | grep -qE 'rm -rf|git push --force|git reset --hard'; then
+  echo "위험한 명령이라 막았어요: $cmd" >&2
+  exit 2
+fi
+exit 0
+```
+{: file=".claude/hooks/block-danger.sh" }
+
+스크립트에 실행 권한(`chmod +x`)을 주는 것도 잊지 마세요. 훅 설정 형식은 종종 바뀌니까, 최신 형식은 [Claude Code 공식 문서](https://docs.claude.com/en/docs/claude-code/hooks)에서 확인하세요.
+
 ## 4. 읽기 전용 검증 에이전트 🕵️
 
 수정이 끝나면, **구현 과정을 모르는 다른 에이전트**에게 diff만 보여주고 검증을 맡겨요.
 이 에이전트는 도구를 `Read, Grep, Glob` 정도로만 줘서 **고칠 수 없게** 해요.
+
+Claude Code에서는 `.claude/agents/` 폴더에 md 파일 하나로 이런 에이전트를 만들 수 있어요.
+
+```markdown
+---
+name: change-verifier
+description: 수정이 끝난 뒤 diff를 보고 회귀 위험과 빠진 부분을 검증한다. 파일은 고치지 않는다.
+tools: Read, Grep, Glob
+---
+
+너는 검증 담당이야. 구현 과정은 모르고 diff만 본다고 생각해.
+- 실제로 틀리게 동작할 수 있는 부분만 지적해
+- 확인한 것과 확인하지 못한 것을 나눠서 보고해
+```
+{: file=".claude/agents/change-verifier.md (예시)" }
+
+`tools`에 쓰기 도구가 없으니, 이 에이전트는 마음이 바뀌어도 파일을 고칠 수 없어요.
 
 [서브에이전트 글](/posts/subagents-and-agent-teams/)에서 말한 "조사와 검증은 따로"가 바로 이 이야기예요.
 

@@ -4,6 +4,7 @@ description: "CLAUDE.md, AGENTS.md 같은 AI 에이전트용 md 파일을 용도
 date: 2026-04-19 21:30:00 +0900
 categories: [개발 탐구]
 tags: [ai, claude-code, codex, markdown, context-engineering]
+mermaid: true
 ---
 
 Claude Code나 Codex 같은 AI 코딩 에이전트를 쓰다 보면 이런 순간이 와요.
@@ -34,6 +35,16 @@ AI한테 주는 md 파일은 결국 이 **컨텍스트를 미리 설계해 두�
 
 핵심은 하나예요. **"이 파일을 누가, 언제 읽나?"**
 
+```mermaid
+flowchart LR
+  P[사람] --> R[README.md]
+  A[AI 에이전트] -->|세션마다| C["CLAUDE.md / AGENTS.md"]
+  A -->|그 작업 때만| S[SKILL.md]
+  P --> D["docs/*.md"]
+  A -->|필요할 때| D
+```
+_읽는 사람과 읽는 때가 다르면 파일도 나눠요._
+
 | 파일 | 누가 읽나 | 무엇을 쓰나 |
 |---|---|---|
 | `README.md` | 사람 (처음 온 동료) | 프로젝트 소개, 설치·실행 방법 |
@@ -44,6 +55,16 @@ AI한테 주는 md 파일은 결국 이 **컨텍스트를 미리 설계해 두�
 
 `CLAUDE.md`는 Claude Code가, `AGENTS.md`는 Codex 같은 여러 에이전트가 읽는 파일이에요.
 둘 다 쓴다면 내용을 `AGENTS.md`에 두고, `CLAUDE.md`에는 **`@AGENTS.md` 한 줄**만 두는 방법을 추천해요. 같은 내용을 두 군데서 관리하지 않아도 되거든요. 👍
+
+```markdown
+@AGENTS.md
+```
+{: file="CLAUDE.md" .nolineno }
+
+`AGENTS.md`는 특정 회사 것이 아니라 여러 코딩 에이전트가 함께 읽는 열린 형식이에요. 공식 저장소 소개 그림을 보면 어떤 도구들이 이 파일을 읽는지 한눈에 보여요.
+
+![AGENTS.md 공식 소개 이미지](/assets/img/posts/md-files-for-ai-agents/01-agents-md-og.png){: width="720" .shadow }
+_AGENTS.md를 읽는 코딩 에이전트들. 목록은 계속 바뀌어요. (출처: [agentsmd/agents.md](https://github.com/agentsmd/agents.md), MIT)_
 
 ## CLAUDE.md / AGENTS.md: 짧고 단호하게
 
@@ -65,6 +86,7 @@ AI한테 주는 md 파일은 결국 이 **컨텍스트를 미리 설계해 두�
 - generated/ 폴더 직접 수정 금지
 - 요청 범위 밖 리팩토링 금지
 ```
+{: file="AGENTS.md" }
 
 <span class="emo emo-side peace"></span>좋은 규칙은 **명령형 한 줄**이에요.
 "가급적 ~하는 것이 좋습니다" 같은 말투보다 "~한다", "~금지"가 훨씬 잘 지켜져요.
@@ -84,6 +106,7 @@ description: 특정 API의 호출 흐름을 컨트롤러부터 DB까지 추적�
 2. 서비스 → 저장소 순으로 따라간다
 3. 파라미터와 응답 구조를 표로 정리한다
 ```
+{: file="SKILL.md" }
 
 여기서 제일 중요한 건 **`description`** 이에요.
 에이전트는 평소에 스킬 본문을 다 읽지 않고, 이 설명만 보고 "지금 이 스킬을 쓸까?"를 판단하거든요.

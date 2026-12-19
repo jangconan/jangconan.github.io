@@ -4,6 +4,7 @@ description: "herdr 사용법: 터미널 하나에서 Claude Code, Codex 같은 
 date: 2026-07-26 21:20:00 +0900
 categories: [개발 탐구]
 tags: [herdr, ai, claude-code, codex, terminal]
+mermaid: true
 ---
 
 <span class="emo emo-big doubt"></span>Claude Code 한 창, Codex 한 창, 테스트 돌리는 창 하나.
@@ -43,6 +44,18 @@ _herdr 실행 화면. 왼쪽 사이드바에 워크스페이스와 에이전트 
 | `blocked` | 승인이나 질문에 대한 답을 기다리는 중 |
 | `done` | 끝났는데 아직 내가 안 봄 |
 | `idle` | 대기 중 |
+
+에이전트 하나가 일을 받으면 상태는 대략 이렇게 돌아요.
+
+```mermaid
+flowchart LR
+  I[idle] -->|일을 맡김| W[working]
+  W -->|승인·질문| B[blocked]
+  B -->|내가 답함| W
+  W -->|일 끝남| D[done]
+  D -->|내가 확인| I
+```
+_에이전트 상태가 바뀌는 흐름. 내가 손댈 곳은 `blocked`와 `done` 두 군데뿐이에요._
 
 이게 정말 편해요. 에이전트 화면을 계속 지켜볼 필요 없이, **`blocked`나 `done`이 뜬 것만** 눌러서 처리하면 되거든요.
 Claude Code, Codex, OpenCode, Pi, Copilot CLI, Cursor Agent 등 여러 에이전트를 알아봐요.
@@ -84,7 +97,13 @@ prefix 키는 기본 `ctrl+b`예요. **누르고 뗀 다음** 아래 키를 눌�
 
 **3. 사이드바만 보면서 일하기**
 `blocked`가 뜨면 가서 승인해 주고, `done`이 뜨면 결과를 확인해요.
-설정에 `ui.agent_panel_sort = "priority"`를 넣으면 **봐야 할 에이전트가 위로** 올라와요.
+설정 파일에 아래처럼 넣으면 **봐야 할 에이전트가 위로** 올라와요.
+
+```toml
+[ui]
+agent_panel_sort = "priority"
+```
+{: file="~/.config/herdr/config.toml" }
 
 **4. 같은 저장소를 병렬로 고칠 땐 worktree**
 

@@ -4,6 +4,7 @@ description: "Orca 소개: git worktree마다 AI 코딩 에이전트를 하나�
 date: 2026-09-27 21:30:00 +0900
 categories: [개발 탐구]
 tags: [orca, ai, claude-code, codex, git-worktree]
+mermaid: true
 ---
 
 [herdr 글](/posts/herdr-guide/)에서 터미널 하나에 에이전트 여러 명을 앉히는 법을 이야기했어요.
@@ -31,7 +32,29 @@ _Orca 실행 화면. 왼쪽에 작업(worktree) 목록, 가운데에 Claude Code
 git worktree는 **한 저장소를 여러 폴더로 동시에 꺼내 쓰는** 기능이에요.
 브랜치마다 폴더가 따로 생기니까, 에이전트 A는 `feat-login` 폴더에서, 에이전트 B는 `fix-payment` 폴더에서 일해도 **서로 전혀 안 부딪혀요.** 🙌
 
-원래는 `git worktree add ...` 명령을 직접 치고 관리해야 해서 귀찮은데, Orca는 이걸 **버튼 하나**로 해줘요.
+```mermaid
+flowchart TD
+  R["저장소 하나"] --> A["폴더: feat-login"]
+  R --> B["폴더: fix-payment"]
+  A --> CA["Claude Code"]
+  B --> CB["Codex"]
+```
+_저장소는 하나지만 작업 폴더는 브랜치마다 따로예요. 에이전트도 폴더마다 한 명씩 앉아요._
+
+원래는 이런 명령을 직접 치고 관리해야 해요.
+
+```bash
+# 저장소 옆에 feat-login 브랜치용 폴더를 새로 만들기
+git worktree add ../feat-login -b feat-login
+
+# 지금 꺼내 둔 worktree 목록 보기
+git worktree list
+
+# 다 쓴 worktree 정리하기
+git worktree remove ../feat-login
+```
+
+작업이 늘면 이 폴더들을 일일이 챙기기가 귀찮은데, Orca는 이걸 **버튼 하나**로 해줘요.
 
 ## 설치
 
@@ -60,6 +83,10 @@ worktree 안의 터미널에서 `claude`나 `codex`를 띄우고 일을 맡겨�
 
 <span class="emo emo-side peace"></span>**5. 리뷰하고 다시 시키기**
 diff 화면에서 **줄마다 코멘트**를 달아서 에이전트한테 그대로 보낼 수 있어요(Annotate AI Diffs).
+
+![Orca diff 화면에서 줄에 코멘트를 달아 에이전트에게 보내는 모습](/assets/img/posts/orca-intro/01-annotate-ai-diffs.jpg)
+_diff의 27번 줄에 "특급 배송이면 사서함 주소는 막아줘"라는 메모를 달자, 오른쪽 에이전트가 그 메모를 받아 바로 고치기 시작해요. (출처: [Orca 공식 저장소](https://github.com/stablyai/orca), MIT)_
+
 웹 화면 작업이면 **내장 브라우저**에서 요소를 콕 집어서 "이거 고쳐줘" 할 수도 있고요(Design Mode).
 
 **6. PR 만들고 정리**

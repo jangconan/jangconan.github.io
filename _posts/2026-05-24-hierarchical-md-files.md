@@ -4,6 +4,7 @@ description: "CLAUDE.md, AGENTS.md를 계층으로 나눠 쓰면 AI 에이전트
 date: 2026-05-24 21:10:00 +0900
 categories: [개발 탐구]
 tags: [ai, claude-code, markdown, context-engineering]
+mermaid: true
 ---
 
 [지난 글](/posts/md-files-for-ai-agents/)에서 md 파일을 용도별로 나누는 법을 이야기했어요.
@@ -30,9 +31,40 @@ tags: [ai, claude-code, markdown, context-engineering]
         docs/project-context.md     ← 프로젝트 상세 맥락
         src/payment/CLAUDE.md       ← 하위 폴더: 이 영역에서만 필요한 규칙
 ```
+{: file="폴더 구성 예시" }
 
 Claude Code는 지금 작업하는 폴더에서 **위로 올라가며** `CLAUDE.md`를 찾아 읽고, 하위 폴더의 `CLAUDE.md`는 **그 폴더 파일을 다룰 때** 불러와요.
 `@rules/security.md`처럼 쓰면 다른 md 파일을 **불러오기(import)** 할 수도 있고요.
+
+```mermaid
+flowchart TD
+  G["전역 ~/.claude/CLAUDE.md"] --> P["프로젝트 CLAUDE.md"]
+  G -.->|"@ 불러오기"| R["rules/*.md"]
+  P --> S["하위 폴더 CLAUDE.md"]
+  S --> W[지금 하는 작업]
+```
+_위에서 아래로 내려올수록 범위가 좁아지고, 좁은 규칙일수록 구체적이에요._
+
+전역 파일은 이런 식으로 짧게 두고, 세부 규칙은 한 줄씩 불러와요. 아래는 예시예요.
+
+```markdown
+# 전역 규칙
+- 답변은 한국어로 한다
+- 요청 범위 밖은 고치지 않는다
+
+## 세부 규칙
+- @~/.claude/rules/code-conventions.md
+- @~/.claude/rules/git-conventions.md
+- @~/.claude/rules/security.md
+```
+{: file="~/.claude/CLAUDE.md" }
+
+지금 어떤 파일이 실제로 불려 왔는지는 Claude Code 안에서 `/memory`를 치면 확인할 수 있어요.
+
+```text
+/memory
+```
+{: .nolineno }
 
 규칙이 부딪히면 어떻게 할까요? 저는 이렇게 우선순위를 정해 두고 써요.
 

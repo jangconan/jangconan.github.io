@@ -4,6 +4,7 @@ description: "컨텍스트 엔지니어링이 뭔지, 프롬프트 엔지니어�
 date: 2026-06-07 21:00:00 +0900
 categories: [개발 탐구]
 tags: [ai, context-engineering, prompt, claude-code, llm]
+mermaid: true
 ---
 
 한동안 "프롬프트 엔지니어링"이 유행이었죠. 마법 같은 문장 한 줄로 AI 성능을 끌어올리는 비법들이요.
@@ -42,6 +43,19 @@ tags: [ai, context-engineering, prompt, claude-code, llm]
 
 책상이 넓어도 **어지러우면 일을 못 해요.** 실제로 컨텍스트가 길어질수록 중간 내용을 놓치거나, 앞에서 한 약속을 잊는 일이 늘어나요.
 
+```mermaid
+flowchart LR
+  R[규칙 파일] --> F{고르고 덜어내기}
+  D[읽은 파일] --> F
+  T[도구 결과] --> F
+  F --> C[컨텍스트 창]
+  C --> A[AI 답변]
+  F -.->|지금은 필요 없음| M["밖에 적어둔 파일"]
+```
+_책상에 올리기 전에 한 번 거르는 것, 그게 컨텍스트 엔지니어링이에요._
+
+아래 네 가지 원칙은 이 그림의 가운데 칸을 어떻게 채우느냐에 대한 이야기예요.
+
 ## 원칙 1. 넣을 것을 고른다 🎯
 
 - **항상 필요한 것만 항상 넣기.** 나머지는 [필요할 때 읽게 계층으로](/posts/hierarchical-md-files/)
@@ -55,6 +69,13 @@ tags: [ai, context-engineering, prompt, claude-code, llm]
 - 길어진 대화는 **요약해서 이어가기** (`/compact`)
 - 오래 걸리는 탐색은 **서브에이전트에게 맡겨서** 결과만 받기. 탐색 과정의 잡음이 내 책상에 안 쌓여요
 
+Claude Code에서는 이렇게 써요. `/compact` 뒤에 무엇을 남길지 적어 주면 요약이 그쪽으로 맞춰져요.
+
+```text
+/compact 결정한 것과 남은 할 일만 남기고 요약해줘
+```
+{: .nolineno }
+
 ## 원칙 3. 밖에 적어둔다 📝
 
 컨텍스트는 휘발돼요. 대화가 끝나거나 요약되면 세부 내용은 사라져요.
@@ -63,6 +84,29 @@ tags: [ai, context-engineering, prompt, claude-code, llm]
 - 진행 상황: `PROGRESS.md`, `TODO.md`
 - 결정한 것과 이유: `decisions.md`
 - 반복되는 규칙: `CLAUDE.md`
+
+진행 상황 파일은 거창할 필요 없어요. 예를 들면 이 정도면 충분해요.
+
+```markdown
+# 진행 상황 (할 일 앱 예시)
+
+## 끝난 것
+- 할 일 추가·삭제 API
+
+## 결정한 것
+- 저장소는 일단 SQLite. 사용자가 늘면 다시 검토
+
+## 다음에 할 것
+- 완료 표시 기능
+```
+{: file="PROGRESS.md" }
+
+```mermaid
+flowchart LR
+  S1[오늘 대화] -->|끝나기 전 기록| P[PROGRESS.md]
+  P -->|처음에 읽기| S2[내일 대화]
+```
+_대화는 사라져도 파일은 남아서, 다음 대화가 바로 이어받아요._
 
 다음 대화에서는 이 파일만 읽으면 바로 이어갈 수 있어요. [md 파일을 용도별로 나누는 이유](/posts/md-files-for-ai-agents/)도 결국 이거예요.
 

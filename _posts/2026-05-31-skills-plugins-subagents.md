@@ -4,6 +4,7 @@ description: "Claude Code의 스킬, 플러그인, 서브에이전트, 훅, MCP 
 date: 2026-05-31 21:00:00 +0900
 categories: [개발 탐구]
 tags: [ai, claude-code, skills, plugins, subagents]
+mermaid: true
 ---
 
 Claude Code를 좀 쓰다 보면 비슷해 보이는 이름들이 한꺼번에 몰려와요.
@@ -69,12 +70,57 @@ CLAUDE.md에 다 적으면 [매번 토큰을 먹지만](/posts/hierarchical-md-f
 - `.env` 수정 시도하면 막기
 - 파일 고치면 포매터 자동 실행
 
+```mermaid
+flowchart LR
+  A[AI가 파일 수정 시도] --> H{훅 검사}
+  H -->|".env 파일"| X[막기]
+  H -->|그 밖의 파일| O[수정 진행]
+  O --> F[포매터 자동 실행]
+```
+_훅은 AI가 잊어도 정해진 순간마다 같은 검사를 해요._
+
+설정은 `settings.json`에 "언제, 어떤 도구에, 무엇을 실행할지"를 적는 식이에요. 아래는 파일 수정 직전에 내가 만든 검사 스크립트를 돌리는 예시예요.
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "~/.claude/hooks/block-env.sh" }
+        ]
+      }
+    ]
+  }
+}
+```
+{: file="settings.json" }
+
 **"꼭 지켜야 하는 것"은 훅, "이렇게 하면 좋은 것"은 스킬**이라고 기억하면 돼요.
 
 ## 플러그인: 남이 만든 키트를 통째로 🎁
 
 플러그인은 스킬·에이전트·훅·커맨드를 **한 번에 설치**할 수 있게 묶은 거예요.
 "계획 → 테스트 먼저 → 검증" 같은 개발 방법론을 통째로 깔아주는 유명한 플러그인들도 있어요.
+
+폴더로 열어 보면 정말 상자처럼 생겼어요. 안에 지금까지 본 것들이 칸칸이 들어 있죠.
+
+```text
+my-plugin/
+├── .claude-plugin/
+│   └── plugin.json      ← 이름, 버전, 설명
+├── skills/
+│   └── api-analysis/SKILL.md
+├── agents/
+│   └── reviewer.md      ← 서브에이전트
+├── commands/            ← 슬래시 커맨드
+└── hooks/
+    └── hooks.json       ← 훅 설정
+```
+{: file="플러그인 구조 예시" }
+
+Anthropic이 공개한 예시 스킬 모음은 [anthropics/skills 저장소](https://github.com/anthropics/skills)에서 볼 수 있어요. 남이 만든 `SKILL.md`를 몇 개 읽어 보면 내 스킬을 어떻게 쓸지 감이 와요.
 
 <span class="emo emo-side thief"></span>편하지만 주의할 점이 있어요.
 

@@ -4,6 +4,7 @@ description: "Claude Code 서브에이전트와 에이전트 팀이 뭔지, 언�
 date: 2026-05-17 21:00:00 +0900
 categories: [개발 탐구]
 tags: [ai, claude-code, subagent, agent-team]
+mermaid: true
 ---
 
 Claude Code한테 큰일을 맡기다 보면 이런 순간이 와요.
@@ -24,6 +25,16 @@ Claude Code한테 큰일을 맡기다 보면 이런 순간이 와요.
 - 일이 끝나면 **결과 요약만** 메인 에이전트에게 돌려줘요
 - 그래서 로그 수천 줄을 읽어도 **메인 대화창은 깨끗**하게 유지돼요 🧹
 
+```mermaid
+sequenceDiagram
+  participant M as 메인 에이전트
+  participant S as 서브에이전트
+  M->>S: 이 오류 원인 찾아줘
+  Note over S: 로그 수천 줄 읽기<br/>(자기 컨텍스트에서)
+  S-->>M: 원인 요약 몇 줄
+```
+_긴 조사는 조수의 창에서 끝나고, 메인에는 요약만 돌아와요._
+
 ### 직접 만들기
 
 `.claude/agents/` 폴더(프로젝트용)나 `~/.claude/agents/` 폴더(모든 프로젝트용)에 md 파일 하나만 두면 돼요.
@@ -41,6 +52,7 @@ model: sonnet
 - 확인 못 한 부분은 "추정"이라고 표시한다.
 - 결과는 원인, 근거(파일:라인), 수정 포인트 순으로 짧게 보고한다.
 ```
+{: file=".claude/agents/code-investigator.md" }
 
 필수는 `name`과 `description` 두 개뿐이에요.
 
@@ -57,7 +69,13 @@ model: sonnet
 
 1. **자연어로**: "code-investigator로 이 오류 원인 찾아줘"
 2. **멘션으로**: `@agent-code-investigator` 처럼 부르면 **확실히** 그 조수가 실행돼요
-3. **세션 전체를**: `claude --agent code-investigator`
+3. **세션 전체를**: 터미널에서 `--agent` 옵션으로 시작해요
+
+```bash
+# 이 세션 전체를 code-investigator 조수로 실행
+claude --agent code-investigator
+```
+{: .nolineno }
 
 기본으로 들어 있는 조수도 있어요. 빠르게 훑어보는 **Explore**(Haiku 모델, 읽기 전용), 계획 세울 때 조사하는 **Plan**, 뭐든 하는 **general-purpose**예요.
 
@@ -70,6 +88,16 @@ model: sonnet
 - **공유 할 일 목록**에서 각자 일을 가져가요 (대기 → 진행 중 → 완료)
 - 나도 팀원 한 명을 골라서 **직접 말을 걸** 수 있어요
 
+```mermaid
+flowchart TD
+  L[팀 리더] --> T[공유 할 일 목록]
+  T --> A[팀원 A]
+  T --> B[팀원 B]
+  A <-->|메시지| B
+  U[나] -.->|직접 말 걸기| B
+```
+_팀원들은 할 일 목록에서 일을 가져가고, 서로 직접 이야기해요._
+
 ### 켜는 법
 
 `settings.json`에 이렇게 넣어요.
@@ -79,6 +107,7 @@ model: sonnet
   "env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" }
 }
 ```
+{: file="settings.json" }
 
 그다음 자연어로 부탁하면 돼요.
 

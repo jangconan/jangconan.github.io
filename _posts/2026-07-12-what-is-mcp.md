@@ -4,6 +4,7 @@ description: "MCP가 뭐예요(뭐에요)? MCP(Model Context Protocol)는 AI가 
 date: 2026-07-12 21:00:00 +0900
 categories: [AI 궁금증]
 tags: [ai, mcp, claude, 자동화]
+mermaid: true
 ---
 
 요즘 AI 이야기를 듣다 보면 **MCP**라는 말이 자꾸 나와요.
@@ -28,15 +29,64 @@ ChatGPT나 Claude는 기본적으로 **글을 읽고 글을 쓰는** 존재예�
 휴대폰 충전기를 떠올려 보세요. 예전엔 회사마다 충전 단자가 달라서 서랍에 케이블이 한가득이었잖아요.
 지금은 USB-C 하나면 대부분 충전되죠. MCP는 **AI와 서비스 사이의 USB-C** 같은 거예요.
 
-```text
-AI 앱 (Claude 등)  ⇄  MCP 서버  ⇄  실제 서비스 (노트, 캘린더, 시트…)
+```mermaid
+flowchart LR
+  A[AI 앱<br/>Claude 등] <-->|MCP| N[노트 MCP 서버]
+  A <-->|MCP| C[캘린더 MCP 서버]
+  A <-->|MCP| S[시트 MCP 서버]
+  N <--> N2[(노트 앱)]
+  C <--> C2[(캘린더)]
+  S <--> S2[(스프레드시트)]
 ```
+_AI 앱 하나가 같은 규격(MCP)으로 여러 서비스에 연결돼요._
 
 - **AI 앱**: 우리가 대화하는 곳
 - **MCP 서버**: 서비스마다 하나씩 있는 "번역기". AI에게 "나는 이런 일을 할 수 있어"라고 **도구 목록**을 알려줘요
 - **실제 서비스**: 노트 앱, 구글 시트, 메신저 등
 
-AI는 도구 목록을 보고 **"지금 이 도구를 써야겠다"** 고 스스로 골라서 써요.
+AI는 도구 목록을 보고 **"지금 이 도구를 써야겠다"** 고 스스로 골라서 써요. 대화 한 번이 실제로는 이렇게 흘러가요.
+
+```mermaid
+sequenceDiagram
+  participant 나
+  participant AI as AI 앱
+  participant M as 노트 MCP 서버
+  나->>AI: 회의 내용 노트에 남겨줘
+  AI->>M: 어떤 도구 있어?
+  M-->>AI: 글 읽기, 글 추가, 검색
+  AI->>M: 글 추가(제목, 내용)
+  M-->>AI: 저장 완료
+  AI-->>나: 노트에 저장했어요
+```
+
+## 연결은 이렇게 생겼어요
+
+MCP 서버를 연결하는 건 생각보다 단순해요. 대부분 **설정 파일에 몇 줄** 적거나 **명령 한 줄**이면 끝나요.
+아래는 내 노트 폴더를 AI가 읽고 쓸 수 있게 연결하는 예시예요.
+
+```json
+{
+  "mcpServers": {
+    "notes": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "~/notes"]
+    }
+  }
+}
+```
+{: file="MCP 설정 예시" }
+
+- `notes`: 내가 붙이는 이름이에요
+- `command`, `args`: MCP 서버를 실행하는 방법이에요. 서비스마다 공식 안내에 적혀 있어요
+- 마지막 `~/notes`: AI가 건드릴 수 있는 **폴더 범위**예요. 넓게 열수록 위험해요
+
+Claude Code를 쓴다면 같은 일을 명령 한 줄로 할 수 있어요.
+
+```bash
+# 최신 사용법은 공식 문서 확인
+claude mcp add notes -- npx -y @modelcontextprotocol/server-filesystem ~/notes
+```
+{: .nolineno }
 
 ## 예를 들면 이런 일이 돼요
 
@@ -48,6 +98,13 @@ AI는 도구 목록을 보고 **"지금 이 도구를 써야겠다"** 고 스스
 
 **💬 메신저 연결**
 "뉴스 요약해서 나한테 보내줘" → 요약 도구와 전송 도구를 차례로 써요.
+
+연결한 뒤에는 이렇게 부탁하면 돼요. 범위와 확인 단계를 같이 말해 주는 게 요령이에요.
+
+```text
+~/notes 폴더에서 이번 주 회의 노트를 찾아서 할 일만 뽑아줘.
+새 파일 "이번주-할일.md"로 저장하기 전에 내용을 먼저 보여주고 확인받아.
+```
 
 ## 처음 써볼 때 꼭 확인할 것 <span class="emo inspector"></span>
 

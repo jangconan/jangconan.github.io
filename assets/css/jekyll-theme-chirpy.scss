@@ -114,6 +114,15 @@
   --code-header-muted-color: #313244;
   --code-header-icon-color: #585b70;
   --filepath-text-color: #cdd6f4;
+  --prompt-text-color: #cdd6f4;
+  --prompt-info-bg: rgb(137 180 250 / 12%);
+  --prompt-info-icon-color: #89b4fa;
+  --prompt-tip-bg: rgb(166 227 161 / 12%);
+  --prompt-tip-icon-color: #a6e3a1;
+  --prompt-warning-bg: rgb(249 226 175 / 12%);
+  --prompt-warning-icon-color: #f9e2af;
+  --prompt-danger-bg: rgb(243 139 168 / 12%);
+  --prompt-danger-icon-color: #f38ba8;
 }
 
 :root[data-bs-theme='dark'] { @include orca-dark; }

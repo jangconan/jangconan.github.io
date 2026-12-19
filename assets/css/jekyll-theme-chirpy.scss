@@ -248,3 +248,21 @@ html:root:root .code-header span i { color: #7f849c; }
 html:root:root .code-header button i { color: #7f849c; }
 html:root:root .code-header button:hover i { color: #cdd6f4; }
 html:root:root .code-header + .highlight { padding-top: 0.6rem; }
+
+/* Mermaid 다이어그램: 블로그 테마 색(다크 Mocha / 라이트 Latte) */
+.mermaid { --mm-fill: #313244; --mm-stroke: #b4befe; --mm-text: #cdd6f4; --mm-line: #9399b2; --mm-label: #45475a; }
+:root[data-bs-theme='light'] .mermaid { --mm-fill: #ffffff; --mm-stroke: #7287fd; --mm-text: #4c4f69; --mm-line: #8c8fa1; --mm-label: #e6e9ef; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) .mermaid { --mm-fill: #ffffff; --mm-stroke: #7287fd; --mm-text: #4c4f69; --mm-line: #8c8fa1; --mm-label: #e6e9ef; }
+}
+.mermaid { text-align: center; margin: 1.25rem 0 0.5rem; }
+.mermaid svg { max-width: 100%; height: auto; }
+.mermaid .node rect, .mermaid .node polygon, .mermaid .node circle, .mermaid .node path,
+.mermaid .actor, .mermaid rect.actor { fill: var(--mm-fill) !important; stroke: var(--mm-stroke) !important; stroke-width: 1.2px !important; }
+.mermaid .node .label, .mermaid .nodeLabel, .mermaid .node text, .mermaid text.actor, .mermaid .actor tspan,
+.mermaid .messageText, .mermaid .loopText, .mermaid .noteText { fill: var(--mm-text) !important; color: var(--mm-text) !important; }
+.mermaid .flowchart-link, .mermaid .edgePath path, .mermaid path.relation, .mermaid .messageLine0, .mermaid .messageLine1,
+.mermaid line.actor-line { stroke: var(--mm-line) !important; }
+.mermaid marker path, .mermaid #arrowhead path, .mermaid .arrowheadPath { fill: var(--mm-line) !important; stroke: var(--mm-line) !important; }
+.mermaid .edgeLabel, .mermaid .edgeLabel rect, .mermaid .edgeLabel p, .mermaid .labelBkg { background-color: var(--mm-label) !important; fill: var(--mm-label) !important; color: var(--mm-text) !important; }
+.mermaid .note { fill: var(--mm-label) !important; stroke: var(--mm-stroke) !important; }

@@ -2,17 +2,19 @@
 <meta name="naver-site-verification" content="490390e11ca817eac60face718fda9df16ceb4d2" />
 <script>
   // 넓은 Mermaid 그림은 좁은 화면에서 억지로 줄이지 않고 가로 스크롤로 보여 준다
-  document.addEventListener('DOMContentLoaded', () => {
+  (function () {
     const fit = () => document.querySelectorAll('.mermaid svg').forEach((svg) => {
       const natural = parseFloat(svg.style.maxWidth) || (svg.viewBox && svg.viewBox.baseVal.width) || 0;
       const box = svg.parentElement.clientWidth;
-      const wide = natural > box * 1.25;
-      const next = wide ? Math.min(natural, 640) + 'px' : '';
+      const next = natural > box * 1.25 ? Math.min(natural, 640) + 'px' : '';
       if (svg.style.minWidth !== next) svg.style.minWidth = next;
     });
-    new MutationObserver(fit).observe(document.body, { childList: true, subtree: true });
-    window.addEventListener('resize', fit);
+    const start = () => {
+      new MutationObserver(fit).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+      fit();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
     window.addEventListener('load', fit);
-    [0, 800, 2000].forEach((ms) => setTimeout(fit, ms));
-  });
+    window.addEventListener('resize', fit);
+  })();
 </script>

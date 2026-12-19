@@ -44,3 +44,11 @@
 .content ol, .content ul, .content blockquote, .content div[class*="highlighter-rouge"], .content .table-wrapper { display: flow-root; }
 .content h2, .content h3, .content h4 { clear: both; }
 .content h2 .emo, .content h3 .emo, .content h4 .emo { width: 1.4em; height: 1.4em; vertical-align: -0.3em; }
+
+/* 사이드바: 카테고리 메뉴 아래 세부 카테고리 */
+#sidebar .nav-sub-wrap { list-style: none; width: 100%; padding: 0 1.5rem 0.25rem 3.6rem; }
+#sidebar .nav-sub { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--sidebar-border-color, rgba(127,127,127,.3)); }
+#sidebar .nav-sub-item a { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0 0.3rem 0.9rem; font-size: 0.85rem; color: var(--sidebar-muted-color, inherit); opacity: .8; text-decoration: none; }
+#sidebar .nav-sub-item a:hover { opacity: 1; color: var(--sidebar-active-color, inherit); }
+#sidebar .nav-sub-item.active a { opacity: 1; font-weight: 600; color: var(--sidebar-active-color, inherit); }
+#sidebar .nav-sub-count { font-size: 0.75rem; opacity: .7; }

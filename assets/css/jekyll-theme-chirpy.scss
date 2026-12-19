@@ -52,3 +52,71 @@
 #sidebar .nav-sub-item a:hover { opacity: 1; color: var(--sidebar-active-color, inherit); }
 #sidebar .nav-sub-item.active a { opacity: 1; font-weight: 600; color: var(--sidebar-active-color, inherit); }
 #sidebar .nav-sub-count { font-size: 0.75rem; opacity: .7; }
+
+/* 다크 모드: Orca 테마(Catppuccin Mocha 계열) 색상 */
+@mixin orca-dark {
+  --main-bg: #1e1e2e;
+  --mask-bg: #11111b;
+  --main-border-color: #313244;
+  --text-color: #bac2de;
+  --text-muted-color: #9399b2;
+  --text-muted-highlight-color: #bac2de;
+  --heading-color: #cdd6f4;
+  --label-color: #a6adc8;
+  --blockquote-border-color: #45475a;
+  --blockquote-text-color: #a6adc8;
+  --link-color: #89b4fa;
+  --link-underline-color: #45475a;
+  --button-bg: #181825;
+  --btn-border-color: #313244;
+  --btn-backtotop-border-color: #313244;
+  --card-bg: #181825;
+  --card-header-bg: #2a2a3f;
+  --card-hover-bg: #313244;
+  --menu-bg: #181825;
+  --menu-border-color: #313244;
+  --menu-highlight-bg: #2e2e44;
+  --site-title-color: #cdd6f4;
+  --site-subtitle-color: #a6adc8;
+  --sidebar-bg: #1e1e33;
+  --sidebar-border-color: #2a2a3f;
+  --sidebar-muted-color: #a6adc8;
+  --sidebar-active-color: #cdd6f4;
+  --sidebar-hover-bg: #2e2e44;
+  --sidebar-btn-bg: #2a2a3f;
+  --sidebar-btn-color: #a6adc8;
+  --topbar-bg: rgb(30 30 46 / 72%);
+  --search-border-color: #313244;
+  --search-icon-color: #7f849c;
+  --input-focus-border-color: #b4befe;
+  --post-list-text-color: #bac2de;
+  --btn-paginator-hover-color: #313244;
+  --toc-highlight: #b4befe;
+  --toc-popup-border-color: #313244;
+  --tag-hover: #313244;
+  --tag-border: #45475a;
+  --tag-shadow: #11111b;
+  --search-tag-bg: #2a2a3f;
+  --dash-color: #45475a;
+  --categories-border: #313244;
+  --categories-hover-bg: #313244;
+  --timeline-node-bg: #7f849c;
+  --timeline-color: #45475a;
+  --tb-odd-bg: #181825;
+  --tb-even-bg: #1e1e2e;
+  --kbd-bg-color: #313244;
+  --kbd-text-color: #cdd6f4;
+  --language-border-color: #313244;
+  --highlight-bg-color: #181825;
+  --inline-code-bg: rgb(205 214 244 / 8%);
+  --code-color: #cdd6f4;
+  --code-header-text-color: #7f849c;
+  --code-header-muted-color: #313244;
+  --code-header-icon-color: #585b70;
+  --filepath-text-color: #cdd6f4;
+}
+
+:root[data-bs-theme='dark'] { @include orca-dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) { @include orca-dark; }
+}

@@ -4,6 +4,7 @@ description: "Claude와 Claude Code, ChatGPT와 Codex는 뭐가 다를까요? �
 date: 2026-07-05 21:00:00 +0900
 categories: [AI 궁금증]
 tags: [ai, claude, claude-code, chatgpt, codex, cli]
+mermaid: true
 ---
 
 요즘 개발하는 친구들 얘기를 들으면 이런 말이 나와요.
@@ -45,6 +46,21 @@ tags: [ai, claude, claude-code, chatgpt, codex, cli]
 그래서 "웹사이트 하나 만들어줘"라고 하면,
 대화형은 **코드를 알려주고**, 에이전트형은 **폴더에 파일을 만들고 실행까지** 해봐요.
 
+같은 부탁이 어떻게 다르게 흘러가는지 그림으로 보면 이래요.
+
+```mermaid
+flowchart LR
+  subgraph S1["대화형"]
+    A1[나] -->|질문| A2[채팅 앱]
+    A2 -->|코드를 글로| A3[내가 복사해서 붙여넣기]
+  end
+  subgraph S2["에이전트형"]
+    B1[나] -->|부탁| B2[CLI 에이전트]
+    B2 -->|읽고 고치고 실행| B3[(내 프로젝트 폴더)]
+  end
+```
+_대화형은 답을 글로 돌려주고, 에이전트형은 내 폴더 안에서 직접 손을 움직여요._
+
 ## 그럼 CLI는 뭐예요? ⌨️
 
 <span class="emo emo-side peace"></span>**CLI(Command Line Interface)**는 **글자로 명령을 입력해서 컴퓨터를 쓰는 방식**이에요.
@@ -70,12 +86,22 @@ tags: [ai, claude, claude-code, chatgpt, codex, cli]
 3. **어느 폴더에서든 바로** 불러서 쓸 수 있어요
 
 ```bash
-cd 내프로젝트
-claude      # Claude Code 시작
-codex       # Codex 시작
+# 최신 설치·실행 방법은 공식 문서 확인
+cd my-project   # 일을 시킬 폴더로 이동
+claude          # Claude Code 시작
+codex           # Codex 시작 (둘 중 하나만 쓰면 돼요)
 ```
 
 이렇게 치면 그 폴더 안에서 AI와 대화하면서 일을 시킬 수 있어요.
+시작한 다음에는 채팅하듯 부탁을 적으면 돼요. 예를 들면 이런 식이에요.
+
+```text
+이 폴더에 자기소개 웹페이지 하나 만들어줘.
+index.html 파일 하나로, 이름과 짧은 소개, 좋아하는 것 3가지를 넣어줘.
+다 만들면 어떤 파일을 만들었는지 알려줘.
+```
+
+대화형 AI라면 코드를 보여주고 끝나지만, 에이전트형은 **실제로 index.html 파일을 만들어 둬요.** 폴더를 열어 보면 파일이 생겨 있어요.
 
 참고로 요즘은 CLI가 부담스러운 분들을 위해 **데스크톱 앱, VS Code 같은 편집기 확장, 웹 버전**도 나와 있어요. 겉모습만 다르고 하는 일은 비슷해요.
 

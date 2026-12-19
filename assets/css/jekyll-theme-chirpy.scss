@@ -130,3 +130,80 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-bs-theme]) { @include orca-dark; }
 }
+
+/* 라이트 모드: Orca 라이트 계열(Catppuccin Latte) 색상 */
+@mixin orca-light {
+  --main-bg: #eff1f5;
+  --mask-bg: #dce0e8;
+  --main-border-color: #ccd0da;
+  --text-color: #4c4f69;
+  --text-muted-color: #6c6f85;
+  --text-muted-highlight-color: #5c5f77;
+  --heading-color: #3a3c52;
+  --label-color: #5c5f77;
+  --blockquote-border-color: #bcc0cc;
+  --blockquote-text-color: #6c6f85;
+  --link-color: #1e66f5;
+  --link-underline-color: #bcc0cc;
+  --button-bg: #e6e9ef;
+  --btn-border-color: #ccd0da;
+  --btn-backtotop-border-color: #ccd0da;
+  --card-bg: #ffffff;
+  --card-header-bg: #e6e9ef;
+  --card-hover-bg: #dce0e8;
+  --menu-bg: #ffffff;
+  --menu-border-color: #ccd0da;
+  --menu-highlight-bg: #dce0e8;
+  --site-title-color: #3a3c52;
+  --site-subtitle-color: #6c6f85;
+  --sidebar-bg: #e6e9ef;
+  --sidebar-border-color: #ccd0da;
+  --sidebar-muted-color: #6c6f85;
+  --sidebar-active-color: #3a3c52;
+  --sidebar-hover-bg: #dce0e8;
+  --sidebar-btn-bg: #dce0e8;
+  --sidebar-btn-color: #5c5f77;
+  --topbar-bg: rgb(239 241 245 / 72%);
+  --search-border-color: #ccd0da;
+  --search-icon-color: #8c8fa1;
+  --input-focus-border-color: #7287fd;
+  --post-list-text-color: #4c4f69;
+  --btn-paginator-hover-color: #dce0e8;
+  --toc-highlight: #7287fd;
+  --toc-popup-border-color: #ccd0da;
+  --tag-hover: #dce0e8;
+  --tag-border: #bcc0cc;
+  --tag-shadow: #ccd0da;
+  --search-tag-bg: #e6e9ef;
+  --dash-color: #bcc0cc;
+  --categories-border: #ccd0da;
+  --categories-hover-bg: #dce0e8;
+  --timeline-node-bg: #8c8fa1;
+  --timeline-color: #ccd0da;
+  --tb-odd-bg: #e6e9ef;
+  --tb-even-bg: #eff1f5;
+  --kbd-bg-color: #e6e9ef;
+  --kbd-text-color: #4c4f69;
+  --language-border-color: #ccd0da;
+  --highlight-bg-color: #e6e9ef;
+  --inline-code-bg: rgb(76 79 105 / 8%);
+  --code-color: #4c4f69;
+  --code-header-text-color: #8c8fa1;
+  --code-header-muted-color: #ccd0da;
+  --code-header-icon-color: #9ca0b0;
+  --filepath-text-color: #4c4f69;
+  --prompt-text-color: #4c4f69;
+  --prompt-info-bg: rgb(30 102 245 / 9%);
+  --prompt-info-icon-color: #1e66f5;
+  --prompt-tip-bg: rgb(64 160 43 / 10%);
+  --prompt-tip-icon-color: #40a02b;
+  --prompt-warning-bg: rgb(223 142 29 / 12%);
+  --prompt-warning-icon-color: #df8e1d;
+  --prompt-danger-bg: rgb(210 15 57 / 9%);
+  --prompt-danger-icon-color: #d20f39;
+}
+
+:root[data-bs-theme='light'] { @include orca-light; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) { @include orca-light; }
+}

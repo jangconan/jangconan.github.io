@@ -45,13 +45,14 @@
 .content h2, .content h3, .content h4 { clear: both; }
 .content h2 .emo, .content h3 .emo, .content h4 .emo { width: 1.4em; height: 1.4em; vertical-align: -0.3em; }
 
-/* 사이드바: 카테고리 메뉴 아래 세부 카테고리 */
-#sidebar .nav-sub-wrap { list-style: none; width: 100%; padding: 0 1.5rem 0.25rem 3.6rem; }
-#sidebar .nav-sub { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--sidebar-border-color, rgba(127,127,127,.3)); }
-#sidebar .nav-sub-item a { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0 0.3rem 0.9rem; font-size: 0.85rem; color: var(--sidebar-muted-color, inherit); opacity: .8; text-decoration: none; }
-#sidebar .nav-sub-item a:hover { opacity: 1; color: var(--sidebar-active-color, inherit); }
-#sidebar .nav-sub-item.active a { opacity: 1; font-weight: 600; color: var(--sidebar-active-color, inherit); }
-#sidebar .nav-sub-count { font-size: 0.75rem; opacity: .7; }
+/* 사이드바: 묶음 라벨(글 / 둘러보기 / 블로그)과 글 개수 */
+#sidebar .nav-group-label { list-style: none; width: 100%; padding: 1rem 0 0.35rem 2.5rem; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--sidebar-muted-color); opacity: .75; }
+#sidebar .nav-group-label:first-child { padding-top: 0; }
+#sidebar .nav .nav-item .nav-link { display: flex; align-items: center; }
+#sidebar .nav-count { margin-left: auto; margin-right: 0.25rem; font-size: 0.75rem; opacity: .6; }
+@media (min-width: 992px) {
+  #sidebar .nav .nav-item { margin-bottom: 0.15rem; }
+}
 
 /* 다크 모드: Orca 테마(Catppuccin Mocha 계열) 색상 */
 @mixin orca-dark {

@@ -4,6 +4,7 @@ description: "OpenAI Codex 사용법. 설치와 로그인, AGENTS.md, 승인 단
 date: 2026-08-02 21:00:00 +0900
 categories: [AI 활용법]
 tags: [ai, codex, openai, cli, 사용법]
+mermaid: true
 ---
 
 [지난 글](/posts/claude-code-guide/)에서 Claude Code를 써봤으니, 오늘은 OpenAI의 코딩 에이전트 **Codex** 차례예요.
@@ -25,6 +26,9 @@ Codex는 쓰는 곳이 여러 군데예요.
 
 ChatGPT 유료 요금제 계정으로 로그인해서 쓸 수 있어요. (요금제별 사용량은 공식 안내를 확인하세요.)
 오늘은 **터미널 버전** 위주로 볼게요.
+
+![Codex CLI 실행 화면](/assets/img/posts/codex-guide/01-codex-cli-splash.png){: width="720" .shadow }
+_Codex CLI 화면. 왼쪽에서 부탁하고 고친 내용을 보고, 오른쪽에서 만든 문서를 바로 읽어요. (출처: [openai/codex](https://github.com/openai/codex), Apache-2.0)_
 
 ## 1. 설치하고 시작하기 ⚙️
 
@@ -54,6 +58,16 @@ Codex도 파일을 만들고, 명령을 실행하고, 결과를 확인해요.
 Claude Code의 `CLAUDE.md` 역할을 Codex에선 **`AGENTS.md`**가 해요. 폴더에 두면 시작할 때 읽어요.
 두 도구를 같이 쓴다면 **공통 규칙은 `AGENTS.md`에** 적고, `CLAUDE.md`에서 그걸 참고하게 하면 관리가 편해요.
 
+```markdown
+# 작업 규칙
+- 설명은 한국어로 해줘
+- 새 라이브러리를 설치하기 전에 먼저 물어봐줘
+- 수정이 끝나면 `npm test`를 돌려서 결과를 알려줘
+```
+{: file="AGENTS.md" }
+
+위 내용은 예시예요. 자주 하는 부탁부터 몇 줄 적어 보세요.
+
 **② 승인(권한) 수준 고르기**
 Codex는 **얼마나 알아서 할지**를 단계로 정할 수 있어요. 대략 이런 느낌이에요.
 - 읽기만 하고 제안
@@ -64,6 +78,14 @@ Codex는 **얼마나 알아서 할지**를 단계로 정할 수 있어요. 대�
 
 **③ 샌드박스**
 Codex는 기본적으로 **작업 폴더 밖이나 네트워크 접근을 제한한 상자(샌드박스)** 안에서 명령을 실행해요. 실수해도 피해 범위가 작아요.
+
+상자의 크기는 시작할 때 `--sandbox` 옵션으로 고를 수도 있어요.
+
+```bash
+# 최신 사용법은 공식 문서 확인
+codex --sandbox read-only        # 읽기만, 고치지 않기
+codex --sandbox workspace-write  # 작업 폴더 안에서만 고치기
+```
 
 **④ 한 번에 시키고 끝내기: `codex exec`**
 대화 없이 일 하나만 시키고 결과를 받을 수도 있어요.
@@ -86,6 +108,14 @@ codex exec "README.md를 읽고 설치 방법이 빠진 부분을 알려줘"
 
 <span class="emo emo-big inspector"></span>둘 중 **누가 더 낫다**보다는 **성격이 조금 달라요.**
 제 경우엔 둘 다 써요. 한쪽이 만든 코드를 **다른 쪽에게 리뷰**시키면, 같은 AI가 스스로 검토할 때보다 놓친 걸 더 잘 찾아요. 서로 다른 눈으로 보는 거죠. 👀
+
+```mermaid
+flowchart LR
+  A[Claude Code가 작성] --> B[Codex가 리뷰]
+  B --> C[지적받은 곳 고치기]
+  C --> D[직접 실행해서 확인]
+```
+_서로 다른 AI에게 만들기와 리뷰를 나눠 맡기는 흐름이에요. 반대로 맡겨도 돼요._
 
 ## 5. 조심할 것 ⚠️
 

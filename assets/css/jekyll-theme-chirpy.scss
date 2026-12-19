@@ -156,12 +156,12 @@
   --menu-highlight-bg: #dce0e8;
   --site-title-color: #3a3c52;
   --site-subtitle-color: #6c6f85;
-  --sidebar-bg: #e6e9ef;
-  --sidebar-border-color: #ccd0da;
+  --sidebar-bg: #dde2f3;
+  --sidebar-border-color: #c6cce4;
   --sidebar-muted-color: #6c6f85;
   --sidebar-active-color: #3a3c52;
-  --sidebar-hover-bg: #dce0e8;
-  --sidebar-btn-bg: #dce0e8;
+  --sidebar-hover-bg: #cbd3f0;
+  --sidebar-btn-bg: #cbd3f0;
   --sidebar-btn-color: #5c5f77;
   --topbar-bg: rgb(239 241 245 / 72%);
   --search-border-color: #ccd0da;
@@ -185,12 +185,14 @@
   --kbd-bg-color: #e6e9ef;
   --kbd-text-color: #4c4f69;
   --language-border-color: #ccd0da;
-  --highlight-bg-color: #e6e9ef;
+  --highlight-bg-color: #1e1e2e;
+  --highlighter-rouge-color: #cdd6f4;
+  --highlight-lineno-color: #6c7086;
   --inline-code-bg: rgb(76 79 105 / 8%);
   --code-color: #4c4f69;
-  --code-header-text-color: #8c8fa1;
-  --code-header-muted-color: #ccd0da;
-  --code-header-icon-color: #9ca0b0;
+  --code-header-text-color: #7f849c;
+  --code-header-muted-color: #45475a;
+  --code-header-icon-color: #6c7086;
   --filepath-text-color: #4c4f69;
   --prompt-text-color: #4c4f69;
   --prompt-info-bg: rgb(30 102 245 / 9%);
@@ -207,3 +209,21 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-bs-theme]) { @include orca-light; }
 }
+
+/* 코드 블록: 라이트·다크 모두 어두운 터미널 창(Catppuccin Mocha 문법 색) */
+$hl: 'html:root:root .highlight';
+#{$hl}, #{$hl} .w, #{$hl} pre { color: #cdd6f4; background-color: transparent; }
+#{$hl} .c, #{$hl} .c1, #{$hl} .cm, #{$hl} .cs, #{$hl} .ch, #{$hl} .cp, #{$hl} .cpf { color: #9399b2; font-style: italic; }
+#{$hl} .k, #{$hl} .kd, #{$hl} .kn, #{$hl} .kp, #{$hl} .kr, #{$hl} .kv, #{$hl} .ow { color: #cba6f7; }
+#{$hl} .kt, #{$hl} .nc, #{$hl} .nn, #{$hl} .na { color: #f9e2af; }
+#{$hl} .kc, #{$hl} .no, #{$hl} .nd, #{$hl} .m, #{$hl} .mb, #{$hl} .mf, #{$hl} .mh, #{$hl} .mi, #{$hl} .il, #{$hl} .mo, #{$hl} .mx, #{$hl} .l, #{$hl} .ld { color: #fab387; }
+#{$hl} .s, #{$hl} .s1, #{$hl} .s2, #{$hl} .sa, #{$hl} .sb, #{$hl} .sc, #{$hl} .sd, #{$hl} .se, #{$hl} .sh, #{$hl} .si, #{$hl} .sx, #{$hl} .sr, #{$hl} .ss, #{$hl} .dl { color: #a6e3a1; }
+#{$hl} .nf, #{$hl} .fm, #{$hl} .py, #{$hl} .gh, #{$hl} .gu { color: #89b4fa; }
+#{$hl} .nb, #{$hl} .bp, #{$hl} .ne, #{$hl} .gr, #{$hl} .err, #{$hl} .gd { color: #f38ba8; background-color: transparent; }
+#{$hl} .nt { color: #cba6f7; }
+#{$hl} .nl { color: #74c7ec; }
+#{$hl} .n, #{$hl} .nv, #{$hl} .vc, #{$hl} .vg, #{$hl} .vi, #{$hl} .vm, #{$hl} .nx { color: #cdd6f4; }
+#{$hl} .o { color: #89dceb; }
+#{$hl} .p { color: #9399b2; }
+#{$hl} .gi { color: #a6e3a1; background-color: transparent; }
+#{$hl} .lineno { color: #6c7086; }

@@ -227,3 +227,24 @@ $hl: 'html:root:root .highlight';
 #{$hl} .p { color: #9399b2; }
 #{$hl} .gi { color: #a6e3a1; background-color: transparent; }
 #{$hl} .lineno { color: #6c7086; }
+
+/* 코드 블록 상단 바: 맥 터미널 창(빨강·노랑·초록 버튼) */
+html:root:root div.highlighter-rouge,
+html:root:root figure.highlight { overflow: hidden; }
+html:root:root .code-header {
+  margin: 0;
+  padding: 0 0.25rem 0 0.25rem;
+  background-color: #181825;
+  border-bottom: 1px solid #313244;
+}
+html:root:root .code-header::before {
+  background-color: #ff5f57;
+  box-shadow:
+    1.25rem 0 0 #febc2e,
+    2.5rem 0 0 #28c840;
+}
+html:root:root .code-header span::after { color: #a6adc8; font-weight: 500; }
+html:root:root .code-header span i { color: #7f849c; }
+html:root:root .code-header button i { color: #7f849c; }
+html:root:root .code-header button:hover i { color: #cdd6f4; }
+html:root:root .code-header + .highlight { padding-top: 0.6rem; }
